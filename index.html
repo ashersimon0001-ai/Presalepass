@@ -474,24 +474,23 @@ async function loadAll(){
 
 async function fetchTM(){
   try{
-    const today=new Date().toISOString().split('T')[0];
-    const future=new Date();future.setDate(future.getDate()+60);
-    // Use onsaleOnStartDate to get events going onsale from today forward
-    // Also include includeTBA and includeTBD to catch all presales
-    const url=`https://app.ticketmaster.com/discovery/v2/events.json?apikey=${TM_KEY}&countryCode=US&classificationName=music&onsaleOnStartDate=${today}&size=200&sort=onSaleStartDate,asc&includeLicensedContent=no`;
+    // Get events where the PUBLIC ONSALE starts from yesterday to 30 days out
+    // This ensures we ONLY get events actively going onsale — not old concerts
+    const yesterday=new Date();yesterday.setDate(yesterday.getDate()-1);
+    const future=new Date();future.setDate(future.getDate()+30);
+    const fromStr=yesterday.toISOString().replace(/\.\d{3}Z$/,'Z');
+    const toStr=future.toISOString().replace(/\.\d{3}Z$/,'Z');
+    const url=`https://app.ticketmaster.com/discovery/v2/events.json?apikey=${TM_KEY}&countryCode=US&classificationName=music&onsaleStartDateTime=${fromStr}&onsaleEndDateTime=${toStr}&size=200&sort=onSaleStartDate,asc`;
     const res=await fetch(url);if(!res.ok)throw new Error(res.status);
     const d=await res.json();return d._embedded?.events||[];
   }catch(e){console.warn('TM:',e);return[];}
 }
 
 async function fetchSG(){
-  try{
-    const today=new Date().toISOString().split('T')[0];
-    const future=new Date();future.setDate(future.getDate()+30);
-    const url=`https://api.seatgeek.com/2/events?client_id=${SG_KEY}&datetime_utc.gte=${today}&datetime_utc.lte=${future.toISOString().split('T')[0]}&per_page=200&sort=datetime_utc.asc&type=concert`;
-    const res=await fetch(url);if(!res.ok)throw new Error(res.status);
-    const d=await res.json();return d.events||[];
-  }catch(e){console.warn('SG:',e);return[];}
+  // SeatGeek doesn't have onsale date filtering — skip it
+  // We only use SeatGeek to fill in events TM doesn't cover
+  // For now return empty — TM is the primary source for onsale data
+  return[];
 }
 
 async function fetchReddit(){
@@ -525,17 +524,26 @@ async function fetchReddit(){
 function buildRows(tmEvents,sgEvents){
   allRows=[];
   const todayStr=new Date().toISOString().split('T')[0];
+  const now=new Date();
 
-  // TM events
+  // TM events — only include events that actually have an upcoming onsale
   tmEvents.forEach(e=>{
     const v=e._embedded?.venues?.[0];
     const presales=e.sales?.presales||[];
-    // SHOW date (when the concert actually happens)
     const showDate=e.dates?.start?.localDate||'';
-    // ONSALE dates (when tickets go on sale) — these are the correct fields
     const publicOnsaleStart=e.sales?.public?.startDateTime||'';
     const publicOnsaleEnd=e.sales?.public?.endDateTime||'';
-    // Determine "is today" based on public onsale date, not show date
+
+    // SKIP events with no onsale date — they're old concerts, not upcoming onsales
+    if(!publicOnsaleStart&&!presales.length)return;
+
+    // SKIP events where the public onsale already ended more than 7 days ago
+    if(publicOnsaleEnd){
+      const endDate=new Date(publicOnsaleEnd);
+      const weekAgo=new Date(now);weekAgo.setDate(weekAgo.getDate()-7);
+      if(endDate<weekAgo)return;
+    }
+
     const onsaleDateStr=publicOnsaleStart?publicOnsaleStart.split('T')[0]:showDate;
     const isOnsaleToday=onsaleDateStr===todayStr;
 
