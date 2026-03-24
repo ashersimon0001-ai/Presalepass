@@ -2,215 +2,266 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
 <title>PresalePass — Concert Presale Passwords</title>
-<meta name="description" content="Every concert presale password, every show this week. Members get instant access to verified codes before tickets sell out.">
+<meta name="description" content="Every concert presale password. Real-time data from Ticketmaster, AXS, Live Nation.">
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
-:root{--pink:#D4537E;--pink-light:#FBEAF0;--pink-border:#ED93B1;--green:#1D9E75;--text:#1a1a1a;--text2:#666;--border:#e5e5e5;--bg:#f8f8f8;--white:#fff;--radius:10px;--radius-lg:14px;--blue:#026CDF;--axs:#111}
-body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;background:var(--bg);color:var(--text);font-size:14px;min-height:100vh}
-.nav{display:flex;align-items:center;justify-content:space-between;padding:12px 20px;background:var(--white);border-bottom:1px solid var(--border);position:sticky;top:0;z-index:100}
-.logo{font-size:18px;font-weight:700;letter-spacing:-.5px;cursor:pointer;text-decoration:none;color:var(--text)}.logo em{color:var(--pink);font-style:normal}
-.nav-links{display:flex;gap:6px;align-items:center}
-.btn{padding:7px 14px;border-radius:var(--radius);border:1px solid var(--border);background:transparent;color:var(--text);font-size:13px;cursor:pointer;font-family:inherit;transition:all .15s;text-decoration:none;display:inline-flex;align-items:center;gap:4px}
+:root{--pink:#D4537E;--pl:#FBEAF0;--pb:#ED93B1;--green:#1D9E75;--text:#1a1a1a;--t2:#555;--t3:#888;--border:#e0e0e0;--bg:#f5f5f5;--white:#fff;--tm:#026CDF;--axs:#7c3aed;--ln:#e65c00;--r:6px}
+body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;background:var(--bg);color:var(--text);font-size:13px}
+
+/* TOP BAR */
+.topbar{background:#1a1a2e;color:#fff;padding:8px 16px;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px}
+.topbar-logo{font-size:16px;font-weight:800;letter-spacing:-.5px;cursor:pointer;text-decoration:none;color:#fff}.topbar-logo em{color:var(--pink);font-style:normal}
+.topbar-nav{display:flex;gap:4px;flex-wrap:wrap}
+.tnav{padding:5px 12px;border-radius:var(--r);border:none;background:transparent;color:rgba(255,255,255,.7);font-size:12px;cursor:pointer;font-family:inherit;transition:all .15s}
+.tnav:hover{background:rgba(255,255,255,.1);color:#fff}
+.tnav.on{background:var(--pink);color:#fff}
+.topbar-right{display:flex;gap:6px;align-items:center}
+.btn{padding:6px 12px;border-radius:var(--r);border:1px solid var(--border);background:transparent;color:var(--text);font-size:12px;cursor:pointer;font-family:inherit;transition:all .15s;white-space:nowrap}
 .btn:hover{background:var(--bg)}
 .btn-pink{background:var(--pink);color:#fff;border-color:var(--pink)}.btn-pink:hover{opacity:.9;background:var(--pink)}
 .btn-green{background:var(--green);color:#fff;border-color:var(--green)}.btn-green:hover{opacity:.9}
-.btn-blue{background:var(--blue);color:#fff;border-color:var(--blue)}.btn-blue:hover{opacity:.9}
-.btn-sm{padding:5px 11px;font-size:12px}
-.view{display:none;max-width:960px;margin:0 auto;padding:20px 16px 80px}
+.btn-sm{padding:4px 10px;font-size:11px}
+
+/* VIEWS */
+.view{display:none}
 .view.active{display:block}
 
-/* SPLASH */
-.hero{text-align:center;padding:60px 20px 48px}
-.hero-badge{display:inline-block;background:var(--pink-light);color:#4B1528;font-size:11px;font-weight:600;padding:4px 14px;border-radius:20px;margin-bottom:16px;border:1px solid var(--pink-border)}
-.hero h1{font-size:38px;font-weight:800;letter-spacing:-1.5px;margin-bottom:12px;line-height:1.15}
-.hero h1 em{color:var(--pink);font-style:normal}
-.hero p{color:var(--text2);font-size:16px;max-width:440px;margin:0 auto 28px;line-height:1.6}
-.feat-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:12px;margin:40px 0}
-.feat{background:var(--white);border-radius:var(--radius-lg);padding:18px;border:1px solid var(--border)}
-.feat-icon{font-size:22px;margin-bottom:10px}
-.feat h3{font-size:13px;font-weight:600;margin-bottom:5px}
-.feat p{font-size:12px;color:var(--text2);line-height:1.5}
-.price-box{background:var(--white);border-radius:var(--radius-lg);padding:32px;text-align:center;max-width:360px;margin:0 auto;border:1px solid var(--border)}
-.price-num{font-size:42px;font-weight:800;color:var(--pink);letter-spacing:-1px}
-.price-num span{font-size:18px;font-weight:500;color:var(--text2)}
-.price-perks{text-align:left;margin:16px 0;display:flex;flex-direction:column;gap:8px}
-.perk{display:flex;align-items:center;gap:8px;font-size:13px}
-.pcheck{color:var(--green);font-weight:700;flex-shrink:0}
+/* ===== TABLE VIEW ===== */
+.table-view{max-width:100%;overflow-x:auto}
 
-/* LOGIN */
-.login-wrap{max-width:380px;margin:60px auto;background:var(--white);border:1px solid var(--border);border-radius:var(--radius-lg);padding:36px}
-.login-wrap h2{font-size:22px;font-weight:700;margin-bottom:6px}
-.login-wrap p{font-size:13px;color:var(--text2);margin-bottom:24px;line-height:1.5}
-.input-label{display:block;font-size:12px;font-weight:600;color:var(--text2);margin-bottom:5px;text-transform:uppercase;letter-spacing:.3px}
-.input{width:100%;padding:11px 13px;border:1px solid var(--border);border-radius:var(--radius);font-size:14px;font-family:inherit;background:var(--white);color:var(--text)}
-.input:focus{outline:none;border-color:var(--pink)}
-.al{padding:10px 13px;border-radius:var(--radius);font-size:13px;margin-bottom:12px}
+/* CONTROL BAR */
+.ctrl-bar{background:var(--white);border-bottom:1px solid var(--border);padding:8px 14px;display:flex;align-items:center;gap:8px;flex-wrap:wrap;position:sticky;top:0;z-index:50}
+.ctrl-bar input[type=text]{padding:6px 10px;border:1px solid var(--border);border-radius:var(--r);font-size:12px;font-family:inherit;width:200px;background:var(--white);color:var(--text)}
+.ctrl-bar input[type=text]:focus{outline:none;border-color:var(--pink)}
+.ctrl-bar select{padding:5px 8px;border:1px solid var(--border);border-radius:var(--r);font-size:12px;font-family:inherit;background:var(--white);color:var(--text)}
+.found-ct{font-size:12px;font-weight:700;color:var(--t2);margin-left:4px}
+.refresh-status{font-size:11px;color:var(--t3);margin-left:auto}
+
+/* TIME SLOT STRIP */
+.time-strip{background:var(--white);border-bottom:2px solid var(--border);padding:6px 14px;display:flex;gap:4px;overflow-x:auto;scrollbar-width:none;position:sticky;top:45px;z-index:49}
+.time-strip::-webkit-scrollbar{display:none}
+.tslot{padding:4px 10px;border-radius:4px;font-size:11px;font-weight:600;cursor:pointer;border:1px solid var(--border);background:var(--white);color:var(--t2);font-family:inherit;white-space:nowrap;transition:all .15s}
+.tslot.on{background:#1a1a2e;color:#fff;border-color:#1a1a2e}
+.tslot:hover:not(.on){background:var(--bg)}
+
+/* DATA TABLE */
+.data-table-wrap{overflow-x:auto}
+.data-table{width:100%;border-collapse:collapse;font-size:12px}
+.data-table thead{position:sticky;top:88px;z-index:40;background:#1a1a2e;color:#fff}
+.data-table th{padding:8px 10px;text-align:left;font-size:11px;font-weight:600;white-space:nowrap;cursor:pointer;user-select:none;border-right:1px solid rgba(255,255,255,.1)}
+.data-table th:hover{background:rgba(255,255,255,.1)}
+.data-table th.sorted{color:var(--pink)}
+.sort-arrow{font-size:9px;margin-left:3px;opacity:.6}
+.data-table tbody tr{border-bottom:1px solid var(--border);cursor:pointer;transition:background .1s}
+.data-table tbody tr:hover{background:#f0f4ff}
+.data-table tbody tr.has-code{background:#f0fdf4}
+.data-table tbody tr.has-code:hover{background:#dcfce7}
+.data-table tbody tr.onsale-now{background:#fff0f5}
+.data-table tbody tr.onsale-now:hover{background:#fce7f3}
+.data-table td{padding:7px 10px;vertical-align:middle;border-right:1px solid #f0f0f0;white-space:nowrap}
+.data-table td.wrap{white-space:normal;min-width:160px;max-width:220px}
+
+/* TABLE CELLS */
+.ev-name{font-weight:600;font-size:12px;color:var(--text);max-width:200px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ev-name a{color:var(--text);text-decoration:none}
+.ev-name a:hover{color:var(--pink)}
+.venue-cell{max-width:140px;overflow:hidden;text-overflow:ellipsis;color:var(--t2);font-size:11px;position:relative;cursor:default}
+.venue-cell .tip{position:absolute;bottom:calc(100%+5px);left:0;background:#1a1a1a;color:#fff;border-radius:6px;padding:5px 10px;font-size:11px;font-weight:600;white-space:nowrap;opacity:0;transition:opacity .15s;pointer-events:none;z-index:200}
+.venue-cell:hover .tip{opacity:1}
+.city-cell{color:var(--t2);font-size:11px;white-space:nowrap}
+.date-cell{font-size:11px;color:var(--t2);white-space:nowrap}
+.presale-cell{font-size:11px;white-space:nowrap}
+.presale-cell.today{color:var(--pink);font-weight:700}
+.presale-cell.soon{color:#e65c00;font-weight:600}
+.public-cell{font-size:11px;color:var(--t2);white-space:nowrap}
+
+/* BADGES */
+.plat-tag{font-size:9px;padding:1px 5px;border-radius:4px;font-weight:700;white-space:nowrap;margin-left:3px}
+.pt-tm{background:#e8f0fe;color:#1a56db}
+.pt-axs{background:#f3e8ff;color:#581c87}
+.pt-ln{background:#fff7ed;color:#7c2d12}
+.pt-sg{background:#f0fdf4;color:#14532d}
+.badge{font-size:9px;padding:2px 5px;border-radius:3px;font-weight:700;white-space:nowrap}
+.b-first{background:#dcfce7;color:#14532d;border:1px solid #86efac}
+.b-recent{background:#dbeafe;color:#1e3a8a;border:1px solid #93c5fd}
+.b-hot{background:var(--pl);color:#4B1528;border:1px solid var(--pb)}
+.b-vf{background:#dcfce7;color:#14532d;border:1px solid #86efac}
+
+/* CODE CELL */
+.code-cell{display:flex;align-items:center;gap:5px}
+.pw-hidden{font-family:monospace;font-size:11px;letter-spacing:2px;color:var(--t3);cursor:pointer;padding:2px 5px;border-radius:4px;background:#f0f0f0;border:1px solid var(--border);user-select:none}
+.pw-hidden:hover{background:var(--border)}
+.pw-shown{font-family:monospace;font-size:11px;font-weight:700;color:var(--pink);letter-spacing:.5px;padding:2px 5px}
+.cpbtn{font-size:10px;padding:2px 7px;cursor:pointer;background:var(--tm);color:#fff;border:none;border-radius:4px;font-family:inherit}
+.cpbtn.copied{background:var(--green)}
+.reddit-tag{font-size:9px;background:#fff7ed;color:#7c2d12;border:1px solid #fed7aa;padding:1px 5px;border-radius:4px;font-weight:600}
+.no-code{font-size:10px;color:var(--t3);font-style:italic}
+.sub-mini{font-size:10px;padding:2px 6px;border-radius:4px;background:var(--pink);color:#fff;border:none;cursor:pointer;font-family:inherit;margin-left:4px}
+
+/* LINKS CELL */
+.links-cell{display:flex;gap:4px}
+.lnk{font-size:10px;padding:3px 7px;border-radius:4px;text-decoration:none;font-weight:600;white-space:nowrap}
+.lnk-pre{background:var(--pink);color:#fff}
+.lnk-tm{background:var(--tm);color:#fff}
+.lnk-axs{background:var(--axs);color:#fff}
+.lnk-sg{background:var(--green);color:#fff}
+.lnk-reg{background:var(--green);color:#fff}
+
+/* LOADING */
+.loading{text-align:center;padding:60px;color:var(--t2)}
+.spin{width:32px;height:32px;border:3px solid var(--border);border-top-color:var(--pink);border-radius:50%;animation:spin .8s linear infinite;margin:0 auto 12px}
+@keyframes spin{to{transform:rotate(360deg)}}
+.empty{text-align:center;padding:60px;color:var(--t2);font-size:13px}
+
+/* STATS BAR */
+.stats-bar{background:var(--white);border-bottom:1px solid var(--border);padding:6px 14px;display:flex;gap:16px;flex-wrap:wrap;align-items:center}
+.st{display:flex;align-items:center;gap:5px;font-size:12px}
+.st-n{font-size:16px;font-weight:800;color:var(--pink)}
+.st-l{color:var(--t2)}
+.divider-v{width:1px;height:20px;background:var(--border)}
+
+/* VF REGISTER VIEW */
+.reg-wrap{max-width:960px;margin:0 auto;padding:16px}
+.reg-hero{background:linear-gradient(135deg,#1a1a2e,#16213e);border-radius:10px;padding:24px;color:#fff;text-align:center;margin-bottom:16px}
+.reg-hero h2{font-size:20px;font-weight:800;margin-bottom:6px}
+.reg-hero p{font-size:13px;opacity:.8;max-width:440px;margin:0 auto}
+.reg-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:10px}
+.reg-card{background:var(--white);border:1px solid var(--border);border-radius:10px;overflow:hidden}
+.reg-card.urgent{border-color:#ef4444;border-width:2px}
+.reg-card.closing{border-color:#f97316}
+.reg-card.open{border-color:var(--green)}
+.reg-card.closed{opacity:.5}
+.rc-top{padding:12px 13px}
+.rc-artist{font-size:14px;font-weight:700;margin-bottom:3px}
+.rc-venue{font-size:11px;color:var(--t2);margin-bottom:8px}
+.rc-badges{display:flex;gap:5px;flex-wrap:wrap;margin-bottom:8px}
+.rcb{font-size:10px;padding:2px 7px;border-radius:20px;font-weight:600}
+.rcb-u{background:#fee2e2;color:#991b1b;border:1px solid #fca5a5}
+.rcb-c{background:#ffedd5;color:#7c2d12;border:1px solid #fed7aa}
+.rcb-o{background:#dcfce7;color:#14532d;border:1px solid #86efac}
+.rcb-cl{background:var(--bg);color:var(--t2);border:1px solid var(--border)}
+.rcb-vf{background:#dcfce7;color:#14532d;border:1px solid #86efac}
+.rc-notes{font-size:11px;color:var(--t2);line-height:1.5}
+.rc-bottom{background:var(--bg);border-top:1px solid var(--border);padding:10px 13px;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px}
+.rc-deadline{font-size:11px}
+.rc-dl-label{color:var(--t3);font-size:10px;text-transform:uppercase;letter-spacing:.3px}
+.rc-dl-val{font-size:13px;font-weight:700;margin-top:1px}
+.rc-dl-val.urgent{color:#ef4444}
+.rc-dl-val.closing{color:#f97316}
+.rc-dl-val.open{color:var(--green)}
+.rc-timer{font-family:monospace;font-size:13px;font-weight:800;color:var(--pink)}
+.reg-btn{display:inline-flex;align-items:center;gap:4px;padding:7px 13px;border-radius:7px;font-size:12px;font-weight:700;text-decoration:none;background:var(--tm);color:#fff}
+.reg-btn:hover{opacity:.85}
+.info-box{background:var(--white);border:1px solid var(--border);border-radius:10px;padding:16px;margin-bottom:14px}
+.info-box h3{font-size:14px;font-weight:700;margin-bottom:8px}
+.step{display:flex;gap:9px;margin-bottom:9px;font-size:13px}
+.step-n{width:22px;height:22px;border-radius:50%;background:var(--pink);color:#fff;display:flex;align-items:center;justify-content:center;font-size:10px;font-weight:700;flex-shrink:0;margin-top:1px}
+
+/* SUBMIT VIEW */
+.submit-wrap{max-width:560px;margin:0 auto;padding:20px 16px}
+.fg{margin-bottom:12px}
+.fg label{display:block;font-size:11px;font-weight:600;color:var(--t2);margin-bottom:4px;text-transform:uppercase;letter-spacing:.3px}
+.inp{width:100%;padding:9px 12px;border:1px solid var(--border);border-radius:var(--r);font-size:13px;font-family:inherit;background:var(--white);color:var(--text)}
+.inp:focus{outline:none;border-color:var(--pink)}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:11px}
+.three{display:grid;grid-template-columns:1fr 1fr 1fr;gap:11px}
+.al{padding:9px 12px;border-radius:var(--r);font-size:12px;margin-bottom:10px}
 .al-err{background:#fff0f0;color:#c0392b;border:1px solid #f5c6cb}
 .al-ok{background:#f0fff4;color:#1D9E75;border:1px solid #c3e6cb}
-.hint-box{background:var(--pink-light);border:1px solid var(--pink-border);border-radius:var(--radius);padding:10px 13px;font-size:12px;color:#4B1528;margin-bottom:16px}
 
-/* FILTER BAR */
-.filter-bar{background:var(--white);border:1px solid var(--border);border-radius:var(--radius-lg);padding:14px;margin-bottom:16px}
-.filter-row{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-bottom:8px}
-.filter-row:last-child{margin-bottom:0}
-.flabel{font-size:11px;font-weight:600;color:var(--text2);min-width:44px;text-transform:uppercase;letter-spacing:.3px}
-.pill{padding:5px 12px;border-radius:20px;font-size:12px;cursor:pointer;border:1px solid var(--border);background:var(--white);color:var(--text2);font-family:inherit;transition:all .15s;white-space:nowrap}
-.pill.on{background:var(--pink);color:#fff;border-color:var(--pink)}
-.pill:hover:not(.on){background:var(--bg)}
-.fsel{padding:6px 10px;border:1px solid var(--border);border-radius:var(--radius);background:var(--white);color:var(--text);font-size:12px;font-family:inherit}
-.fsearch{padding:7px 12px;border:1px solid var(--border);border-radius:var(--radius);background:var(--white);color:var(--text);font-size:13px;font-family:inherit;flex:1;min-width:140px}
-.fsearch:focus{outline:none;border-color:var(--pink)}
+/* LOGIN */
+.login-wrap{max-width:360px;margin:60px auto;background:var(--white);border:1px solid var(--border);border-radius:10px;padding:32px}
+.login-wrap h2{font-size:20px;font-weight:700;margin-bottom:5px}
+.login-wrap p{font-size:13px;color:var(--t2);margin-bottom:20px;line-height:1.5}
+.hint{background:var(--pl);border:1px solid var(--pb);border-radius:var(--r);padding:9px 12px;font-size:12px;color:#4B1528;margin-bottom:14px}
+.lbl{display:block;font-size:11px;font-weight:600;color:var(--t2);margin-bottom:4px;text-transform:uppercase;letter-spacing:.3px}
 
-/* STATS */
-.stats-bar{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-bottom:16px}
-.stat{background:var(--white);border-radius:var(--radius);padding:12px;text-align:center;border:1px solid var(--border)}
-.stat-n{font-size:22px;font-weight:800;color:var(--pink)}
-.stat-l{font-size:10px;color:var(--text2);margin-top:2px}
+/* SPLASH */
+.splash-wrap{max-width:860px;margin:0 auto;padding:40px 20px}
+.hero{text-align:center;padding:40px 20px 36px}
+.hero-badge{display:inline-block;background:var(--pl);color:#4B1528;font-size:11px;font-weight:600;padding:4px 14px;border-radius:20px;margin-bottom:12px;border:1px solid var(--pb)}
+.hero h1{font-size:34px;font-weight:800;letter-spacing:-1.5px;margin-bottom:10px;line-height:1.15}
+.hero h1 em{color:var(--pink);font-style:normal}
+.hero p{color:var(--t2);font-size:15px;max-width:400px;margin:0 auto 22px;line-height:1.6}
+.feat-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(145px,1fr));gap:10px;margin:28px 0}
+.feat{background:var(--white);border-radius:10px;padding:14px;border:1px solid var(--border)}
+.feat-icon{font-size:18px;margin-bottom:7px}
+.feat h3{font-size:12px;font-weight:600;margin-bottom:3px}
+.feat p{font-size:11px;color:var(--t2);line-height:1.5}
+.price-box{background:var(--white);border-radius:10px;padding:24px;text-align:center;max-width:320px;margin:0 auto;border:1px solid var(--border)}
+.price-num{font-size:38px;font-weight:800;color:var(--pink);letter-spacing:-1px}
+.price-num span{font-size:15px;font-weight:500;color:var(--t2)}
+.perk{display:flex;align-items:center;gap:7px;font-size:12px;margin-bottom:6px}
+.pcheck{color:var(--green);font-weight:700;flex-shrink:0}
 
-/* LOADING / ERROR */
-.loading{text-align:center;padding:60px;color:var(--text2)}
-.spinner{width:36px;height:36px;border:3px solid var(--border);border-top-color:var(--pink);border-radius:50%;animation:spin .8s linear infinite;margin:0 auto 14px}
-@keyframes spin{to{transform:rotate(360deg)}}
-.empty{text-align:center;padding:60px;color:var(--text2)}
-
-/* SECTION HEADERS */
-.section-hdr{font-size:12px;font-weight:700;color:var(--text2);text-transform:uppercase;letter-spacing:.5px;padding:8px 0;border-bottom:2px solid var(--border);margin-bottom:12px;display:flex;align-items:center;justify-content:space-between}
-.section-hdr .ct{background:var(--bg);border-radius:20px;padding:2px 9px;font-size:11px;border:1px solid var(--border);text-transform:none;letter-spacing:0;color:var(--text2);font-weight:500}
-.live-banner{background:#f0fdf4;border:1px solid #86efac;border-radius:var(--radius-lg);padding:12px 16px;margin-bottom:16px;display:flex;align-items:center;gap:10px;font-size:13px;color:#14532d;font-weight:500}
-.pulse{width:8px;height:8px;border-radius:50%;background:#16a34a;animation:pulse 1.5s infinite;flex-shrink:0}
-@keyframes pulse{0%,100%{opacity:1}50%{opacity:.3}}
-
-/* EVENT CARDS */
-.eblock{background:var(--white);border:1px solid var(--border);border-radius:var(--radius-lg);margin-bottom:10px;overflow:hidden;transition:box-shadow .15s}
-.eblock:hover{box-shadow:0 2px 8px rgba(0,0,0,.06)}
-.eblock.has-code{border-left:3px solid var(--green)}
-.eblock.onsale-now{border-left:3px solid var(--pink)}
-.etop{padding:12px 14px 10px;border-bottom:1px solid var(--border)}
-.eartist{font-size:15px;font-weight:700;margin-bottom:6px;display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
-.artist-name{flex:1}
-.status-badge{font-size:11px;padding:3px 10px;border-radius:20px;font-weight:700;white-space:nowrap;flex-shrink:0}
-.sb-live{background:#FBEAF0;color:#4B1528;border:1px solid var(--pink-border)}
-.sb-upcoming{background:var(--bg);color:var(--text2);border:1px solid var(--border)}
-.sb-today{background:#fff7ed;color:#7c2d12;border:1px solid #fed7aa}
-.emeta{display:flex;gap:6px;flex-wrap:wrap;align-items:center}
-/* venue name with tooltip */
-.vname{position:relative;display:inline;cursor:default}
-.vname .tip{position:absolute;bottom:calc(100% + 8px);left:0;background:#1a1a1a;color:#fff;border-radius:8px;padding:7px 12px;font-size:12px;font-weight:700;white-space:nowrap;opacity:0;transition:opacity .15s;pointer-events:none;z-index:200;border-bottom:1px dashed var(--border)}
-.vname::after{content:'';position:absolute;bottom:-2px;left:0;right:0;height:1px;background:var(--border);border-bottom:1px dashed var(--border)}
-.vname:hover .tip{opacity:1}
-.tag{font-size:10px;padding:2px 7px;border-radius:6px;border:1px solid var(--border);color:var(--text2);white-space:nowrap;font-weight:500}
-.tag-tm{background:#e8f0fe;color:#1a56db;border-color:#c3d4fd}
-.tag-axs{background:#f3e8ff;color:#581c87;border-color:#d8b4fe}
-.tag-ln{background:#fff7ed;color:#7c2d12;border-color:#fed7aa}
-.tag-sg{background:#f0fdf4;color:#14532d;border-color:#86efac}
-.tag-date{background:var(--bg);color:var(--text2);border-color:var(--border)}
-
-/* PRESALE ROWS */
-.prow{display:flex;align-items:center;gap:8px;padding:10px 14px;border-bottom:1px solid var(--border);flex-wrap:wrap}
-.prow:last-child{border-bottom:none}
-.ptime{min-width:80px;font-size:11px;font-weight:700;color:var(--text);flex-shrink:0}
-.pbadge{font-size:10px;padding:3px 8px;border-radius:20px;font-weight:600;white-space:nowrap;flex-shrink:0}
-.pb-vf{background:#dcfce7;color:#14532d;border:1px solid #86efac}
-.pb-citi{background:#dbeafe;color:#1e3a8a;border:1px solid #93c5fd}
-.pb-artist{background:#fce7f3;color:#831843;border:1px solid #f9a8d4}
-.pb-radio{background:#fef3c7;color:#78350f;border:1px solid #fcd34d}
-.pb-spotify{background:#dcfce7;color:#14532d;border:1px solid #86efac}
-.pb-fan{background:#ede9fe;color:#3b0764;border:1px solid #c4b5fd}
-.pb-ln{background:#fff7ed;color:#7c2d12;border:1px solid #fed7aa}
-.pb-other{background:var(--bg);color:var(--text2);border:1px solid var(--border)}
-.vdot{width:6px;height:6px;border-radius:50%;background:var(--green);display:inline-block;margin-right:3px;flex-shrink:0}
-.pw-wrap{display:flex;align-items:center;gap:6px;margin-left:auto;flex-wrap:wrap}
-.pw-hidden{font-family:monospace;font-size:14px;letter-spacing:3px;color:var(--text2);cursor:pointer;padding:4px 8px;border-radius:6px;user-select:none;border:1px solid var(--border);background:var(--bg)}
-.pw-hidden:hover{background:var(--border)}
-.pw-shown{font-family:monospace;font-size:14px;font-weight:700;color:var(--pink);letter-spacing:.5px;padding:4px 8px}
-.copy-btn{font-size:11px;padding:4px 10px;cursor:pointer;background:transparent;border:1px solid var(--border);border-radius:20px;color:var(--text2);font-family:inherit;transition:all .15s}
-.copy-btn:hover{background:var(--bg)}
-.copy-btn.copied{background:#dcfce7;color:#14532d;border-color:#86efac}
-.no-pw{font-size:12px;color:var(--text2);font-style:italic;flex:1}
-.submit-btn{font-size:11px;padding:3px 9px;border-radius:20px;background:var(--pink);color:#fff;border:none;cursor:pointer;font-family:inherit;white-space:nowrap}
-
-/* TICKET LINKS */
-.ticket-links{display:flex;gap:6px;flex-wrap:wrap;padding:8px 14px;background:#fafafa;border-top:1px solid var(--border)}
-.tlink{display:inline-flex;align-items:center;gap:5px;padding:7px 14px;border-radius:8px;font-size:12px;font-weight:600;text-decoration:none;transition:opacity .15s;white-space:nowrap}
-.tlink:hover{opacity:.85}
-.tl-presale{background:var(--pink);color:#fff}
-.tl-tm{background:var(--blue);color:#fff}
-.tl-axs{background:#7c3aed;color:#fff}
-.tl-ln{background:#e65c00;color:#fff}
-.tl-sg{background:#16a34a;color:#fff}
-.tl-generic{background:var(--text);color:#fff}
-
-/* SUBMIT */
-.submit-wrap{max-width:600px}
-.fg{margin-bottom:14px}
-.fg label{display:block;font-size:12px;font-weight:600;color:var(--text2);margin-bottom:5px;text-transform:uppercase;letter-spacing:.3px}
-.two{display:grid;grid-template-columns:1fr 1fr;gap:12px}
-.three{display:grid;grid-template-columns:1fr 1fr 1fr;gap:12px}
-
-/* BOTTOM NAV */
-.bottom-nav{display:none;position:fixed;bottom:0;left:0;right:0;background:var(--white);border-top:1px solid var(--border);z-index:100;padding-bottom:env(safe-area-inset-bottom)}
-.bn-items{display:flex}
-.bn-item{flex:1;display:flex;flex-direction:column;align-items:center;padding:10px 4px 8px;cursor:pointer;border:none;background:transparent;font-family:inherit;color:var(--text2);gap:3px;font-size:9px;font-weight:600;text-transform:uppercase}
-.bn-item.on{color:var(--pink)}
-.bn-icon{font-size:20px;line-height:1}
-
-@media(max-width:640px){
-  .bottom-nav{display:block}
-  .nav-links .btn:not(.btn-pink){display:none}
-  body{padding-bottom:70px}
-  .hero h1{font-size:26px}
-  .stats-bar{grid-template-columns:1fr 1fr}
+/* MOBILE */
+.mobile-cards{display:none}
+@media(max-width:700px){
+  .data-table-wrap{display:none}
+  .mobile-cards{display:block;padding:10px}
+  .mc{background:var(--white);border:1px solid var(--border);border-radius:10px;margin-bottom:8px;overflow:hidden;padding:12px}
+  .mc.has-code{border-left:3px solid var(--green)}
+  .mc-top{display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:6px}
+  .mc-artist{font-size:14px;font-weight:700}
+  .mc-meta{font-size:11px;color:var(--t2);margin-bottom:8px}
+  .mc-pw{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+  .mc-links{display:flex;gap:5px;margin-top:8px;flex-wrap:wrap}
   .two,.three{grid-template-columns:1fr}
-  .ticket-links{display:none}
-  .ptime{min-width:60px}
+  .topbar-nav{display:none}
 }
 </style>
 </head>
 <body>
 
-<nav class="nav">
-  <a class="logo" href="#" onclick="showView('splash');return false">presale<em>pass</em></a>
-  <div class="nav-links" id="nav-links">
-    <button class="btn btn-sm" onclick="showView('login')">Log in</button>
-    <button class="btn btn-pink btn-sm" onclick="showView('login')">Join $4.99/mo</button>
+<!-- TOP BAR -->
+<div class="topbar">
+  <a class="topbar-logo" href="#" onclick="showV('splash');return false">presale<em>pass</em></a>
+  <div class="topbar-nav" id="topbar-nav" style="display:none">
+    <button class="tnav on" id="tn-schedule" onclick="showV('schedule')">Schedule</button>
+    <button class="tnav" id="tn-register" onclick="showV('register')">VF Register</button>
+    <button class="tnav" id="tn-submit" onclick="showV('submit')">+ Submit code</button>
   </div>
-</nav>
+  <div class="topbar-right" id="topbar-right">
+    <button class="btn btn-sm" onclick="showV('login')" style="background:transparent;color:#fff;border-color:rgba(255,255,255,.3)">Log in</button>
+    <button class="btn btn-pink btn-sm" onclick="showV('login')">Join $4.99/mo</button>
+  </div>
+</div>
 
 <!-- SPLASH -->
 <div id="view-splash" class="view active">
-  <div class="hero">
-    <div class="hero-badge">Live data · TM · AXS · Live Nation · SeatGeek</div>
-    <h1>Every presale password,<br><em>every show this week.</em></h1>
-    <p>Real-time onsale schedule from every major ticketing platform. Community verified passwords. Never miss a presale again.</p>
-    <div style="display:flex;gap:10px;justify-content:center;flex-wrap:wrap">
-      <button class="btn btn-pink" onclick="showView('login')" style="padding:12px 28px;font-size:15px;font-weight:700">Get access →</button>
-      <button class="btn" onclick="showView('login')" style="padding:12px 20px;font-size:15px">See how it works</button>
+  <div class="splash-wrap">
+    <div class="hero">
+      <div class="hero-badge">Live data · TM · AXS · Live Nation · Reddit auto-pull</div>
+      <h1>Every presale password,<br><em>every show this week.</em></h1>
+      <p>Real onsale and presale data from Ticketmaster and every major platform. VF registration deadlines. Auto-pulled passwords.</p>
+      <div style="display:flex;gap:10px;justify-content:center;flex-wrap:wrap">
+        <button class="btn btn-pink" onclick="showV('login')" style="padding:10px 24px;font-size:14px;font-weight:700">Get access →</button>
+        <button class="btn" onclick="showV('login')" style="padding:10px 16px;font-size:14px">See how it works</button>
+      </div>
     </div>
-  </div>
-  <div class="feat-grid">
-    <div class="feat"><div class="feat-icon">🎫</div><h3>Live onsale data</h3><p>Real events from TM, AXS, Live Nation pulled automatically</p></div>
-    <div class="feat"><div class="feat-icon">🔑</div><h3>Presale passwords</h3><p>Community verified codes — VF, Citi, Artist, Radio, Spotify</p></div>
-    <div class="feat"><div class="feat-icon">⏰</div><h3>Filter by time</h3><p>Find presales by morning, noon, afternoon or exact hour</p></div>
-    <div class="feat"><div class="feat-icon">🔥</div><h3>War room chat</h3><p>Live chat during onsales — codes shared in real time</p></div>
-    <div class="feat"><div class="feat-icon">📱</div><h3>Instant alerts</h3><p>SMS + email the second a new code drops</p></div>
-    <div class="feat"><div class="feat-icon">🏟️</div><h3>Venue capacity</h3><p>Hover any venue name to see exact capacity</p></div>
-  </div>
-  <div class="price-box">
-    <div style="font-size:11px;font-weight:700;background:var(--pink-light);color:#4B1528;padding:4px 14px;border-radius:20px;display:inline-block;margin-bottom:12px;border:1px solid var(--pink-border)">MEMBERSHIP</div>
-    <div class="price-num">$4.99 <span>/ month</span></div>
-    <p style="font-size:13px;color:var(--text2);margin:8px 0 16px;line-height:1.5">Full access to all passwords, broker tools, and community. Cancel anytime.</p>
-    <div class="price-perks">
-      <div class="perk"><span class="pcheck">✓</span>Every presale password — updated daily</div>
-      <div class="perk"><span class="pcheck">✓</span>Live onsale schedule from all platforms</div>
-      <div class="perk"><span class="pcheck">✓</span>Direct links to presale + onsale pages</div>
-      <div class="perk"><span class="pcheck">✓</span>War room live chat during onsales</div>
-      <div class="perk"><span class="pcheck">✓</span>Broker ROI dashboard + resale pricing</div>
-      <div class="perk"><span class="pcheck">✓</span>Submit codes + earn community credit</div>
+    <div class="feat-grid">
+      <div class="feat"><div class="feat-icon">📊</div><h3>Dense table view</h3><p>747+ events in one scannable list — built for brokers</p></div>
+      <div class="feat"><div class="feat-icon">⏰</div><h3>Exact presale times</h3><p>Presale start AND public onsale time on every row</p></div>
+      <div class="feat"><div class="feat-icon">🔑</div><h3>Auto-pulled codes</h3><p>Reddit + community finds codes automatically</p></div>
+      <div class="feat"><div class="feat-icon">📋</div><h3>VF registration</h3><p>Never miss a Verified Fan signup deadline again</p></div>
+      <div class="feat"><div class="feat-icon">🔍</div><h3>Filter by hour</h3><p>Click 10:00 AM and see only 10am presales instantly</p></div>
+      <div class="feat"><div class="feat-icon">🏟️</div><h3>Venue capacity</h3><p>Hover venue name to see exact capacity</p></div>
     </div>
-    <button class="btn btn-pink" onclick="showView('login')" style="width:100%;padding:12px;font-size:15px;font-weight:700;margin-top:8px">Get your access code</button>
-    <p style="font-size:11px;color:var(--text2);margin-top:10px">After payment you'll receive a unique code via email.</p>
+    <div class="price-box">
+      <div style="font-size:11px;font-weight:700;background:var(--pl);color:#4B1528;padding:3px 12px;border-radius:20px;display:inline-block;margin-bottom:10px;border:1px solid var(--pb)">MEMBERSHIP</div>
+      <div class="price-num">$4.99 <span>/ month</span></div>
+      <p style="font-size:12px;color:var(--t2);margin:7px 0 13px;line-height:1.5">Full access. Cancel anytime.</p>
+      <div style="text-align:left;margin-bottom:14px">
+        <div class="perk"><span class="pcheck">✓</span>Every presale password — updated daily</div>
+        <div class="perk"><span class="pcheck">✓</span>Real onsale schedule from all platforms</div>
+        <div class="perk"><span class="pcheck">✓</span>VF registration deadlines + direct signup links</div>
+        <div class="perk"><span class="pcheck">✓</span>Auto-pulled codes from Reddit</div>
+        <div class="perk"><span class="pcheck">✓</span>Broker ROI + resale pricing</div>
+      </div>
+      <button class="btn btn-pink" onclick="showV('login')" style="width:100%;padding:10px;font-size:13px;font-weight:700">Get your access code</button>
+    </div>
   </div>
 </div>
 
@@ -218,273 +269,339 @@ body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;backgrou
 <div id="view-login" class="view">
   <div class="login-wrap">
     <h2>Enter access code</h2>
-    <p>Already a member? Enter your code to access the full schedule, community and broker tools.</p>
-    <div class="hint-box"><strong>Try free:</strong> Use code <strong>DEMO2024</strong> for a member preview.</div>
+    <p>Already a member? Enter your code to get full access.</p>
+    <div class="hint"><strong>Try free:</strong> Use code <strong>DEMO2024</strong> for a preview.</div>
     <div id="login-alert"></div>
-    <label class="input-label">Access code</label>
-    <input class="input" id="code-input" type="text" placeholder="e.g. MEMBER001" style="text-transform:uppercase;letter-spacing:2px;margin-bottom:14px;font-family:monospace;font-size:16px" onkeydown="if(event.key==='Enter')doLogin()">
-    <button class="btn btn-pink" style="width:100%;padding:12px;font-size:15px;font-weight:700" onclick="doLogin()">Enter site</button>
-    <p style="font-size:12px;color:var(--text2);margin-top:14px;text-align:center">No code? <a href="#" onclick="showView('splash')" style="color:var(--pink);font-weight:600">Join for $4.99/mo →</a></p>
+    <label class="lbl">Access code</label>
+    <input class="inp" id="code-in" type="text" placeholder="e.g. MEMBER001" style="text-transform:uppercase;letter-spacing:2px;margin-bottom:12px;font-family:monospace;font-size:15px" onkeydown="if(event.key==='Enter')doLogin()">
+    <button class="btn btn-pink" style="width:100%;padding:10px;font-size:13px;font-weight:700" onclick="doLogin()">Enter site</button>
+    <p style="font-size:11px;color:var(--t2);margin-top:11px;text-align:center">No code? <a href="#" onclick="showV('splash')" style="color:var(--pink);font-weight:600">Join for $4.99/mo →</a></p>
   </div>
 </div>
 
-<!-- SCHEDULE -->
+<!-- SCHEDULE TABLE VIEW -->
 <div id="view-schedule" class="view">
-  <div class="stats-bar">
-    <div class="stat"><div class="stat-n" id="st-total">—</div><div class="stat-l">Events loaded</div></div>
-    <div class="stat"><div class="stat-n" id="st-today">—</div><div class="stat-l">Onsale today</div></div>
-    <div class="stat"><div class="stat-n" id="st-week">—</div><div class="stat-l">This week</div></div>
-    <div class="stat"><div class="stat-n" id="st-codes">—</div><div class="stat-l">Codes on file</div></div>
-  </div>
-
-  <div class="filter-bar">
-    <div class="filter-row">
-      <span class="flabel">Day</span>
-      <div style="display:flex;gap:6px;flex-wrap:wrap" id="day-pills">
-        <button class="pill on" onclick="setDay('all',this)">All</button>
-        <button class="pill" onclick="setDay('today',this)">Today</button>
-        <button class="pill" onclick="setDay('tomorrow',this)">Tomorrow</button>
-        <button class="pill" onclick="setDay('week',this)">This week</button>
-        <button class="pill" onclick="setDay('month',this)">This month</button>
-      </div>
-    </div>
-    <div class="filter-row">
-      <span class="flabel">Time</span>
-      <div style="display:flex;gap:6px;flex-wrap:wrap" id="slot-pills">
-        <button class="pill on" onclick="setSlot('all',this)">All times</button>
-        <button class="pill" onclick="setSlot('morning',this)">Morning</button>
-        <button class="pill" onclick="setSlot('noon',this)">Noon</button>
-        <button class="pill" onclick="setSlot('afternoon',this)">Afternoon</button>
-        <button class="pill" onclick="setSlot('evening',this)">Evening</button>
-      </div>
-    </div>
-    <div class="filter-row">
-      <select class="fsel" id="fp" onchange="renderEvents()">
-        <option value="">All platforms</option>
-        <option value="ticketmaster">Ticketmaster</option>
-        <option value="axs">AXS</option>
-        <option value="livenation">Live Nation</option>
-      </select>
-      <select class="fsel" id="fg" onchange="renderEvents()">
-        <option value="">All genres</option>
-        <option value="music">Music</option>
-        <option value="sports">Sports</option>
-        <option value="theater">Theater</option>
-        <option value="comedy">Comedy</option>
-      </select>
-      <input class="fsearch" id="fsearch" type="text" placeholder="Search artist, venue, city..." oninput="renderEvents()">
-      <button class="btn btn-green btn-sm" onclick="loadEvents()" id="refresh-btn" style="margin-left:auto">🔄 Refresh</button>
-      <button class="btn btn-pink btn-sm" onclick="showView('submit')">+ Submit code</button>
+  <!-- Stats bar -->
+  <div class="stats-bar" id="stats-bar">
+    <div class="st"><span class="st-n" id="st-total">—</span><span class="st-l">events</span></div>
+    <div class="divider-v"></div>
+    <div class="st"><span class="st-n" id="st-today" style="color:#e65c00">—</span><span class="st-l">onsale today</span></div>
+    <div class="divider-v"></div>
+    <div class="st"><span class="st-n" id="st-codes">—</span><span class="st-l">codes on file</span></div>
+    <div class="divider-v"></div>
+    <div class="st"><span class="st-n" id="st-reddit" style="color:#e65c00">—</span><span class="st-l">Reddit finds</span></div>
+    <div class="divider-v"></div>
+    <div class="st" style="margin-left:auto">
+      <button class="btn btn-green btn-sm" id="rbtn" onclick="loadAll()">🔄 Refresh data</button>
     </div>
   </div>
 
-  <div id="events-container"></div>
+  <!-- Control bar -->
+  <div class="ctrl-bar">
+    <input type="text" id="fsrch" placeholder="Search artist, venue, city..." oninput="renderTable()">
+    <select id="fp" onchange="renderTable()">
+      <option value="">All platforms</option>
+      <option value="ticketmaster">Ticketmaster</option>
+      <option value="axs">AXS</option>
+      <option value="livenation">Live Nation</option>
+    </select>
+    <select id="fday" onchange="renderTable()">
+      <option value="all">All dates</option>
+      <option value="today">Today</option>
+      <option value="tomorrow">Tomorrow</option>
+      <option value="week">This week</option>
+      <option value="month">This month</option>
+    </select>
+    <select id="ftype" onchange="renderTable()">
+      <option value="">All presale types</option>
+      <option>Verified Fan</option>
+      <option>Citi Card</option>
+      <option>Artist Presale</option>
+      <option>Radio Presale</option>
+      <option>Spotify</option>
+      <option>Fan Club</option>
+    </select>
+    <label style="display:flex;align-items:center;gap:5px;font-size:12px;cursor:pointer">
+      <input type="checkbox" id="only-codes" onchange="renderTable()"> Codes only
+    </label>
+    <span class="found-ct" id="found-ct"></span>
+    <span class="refresh-status" id="refresh-status">Click Refresh to load live data</span>
+  </div>
+
+  <!-- Time slot strip -->
+  <div class="time-strip" id="time-strip">
+    <button class="tslot on" onclick="setTimeSlot('all',this)">All times</button>
+    <button class="tslot" onclick="setTimeSlot('8',this)">8:00 AM</button>
+    <button class="tslot" onclick="setTimeSlot('9',this)">9:00 AM</button>
+    <button class="tslot" onclick="setTimeSlot('10',this)">10:00 AM</button>
+    <button class="tslot" onclick="setTimeSlot('11',this)">11:00 AM</button>
+    <button class="tslot" onclick="setTimeSlot('12',this)">12:00 PM</button>
+    <button class="tslot" onclick="setTimeSlot('13',this)">1:00 PM</button>
+    <button class="tslot" onclick="setTimeSlot('14',this)">2:00 PM</button>
+    <button class="tslot" onclick="setTimeSlot('15',this)">3:00 PM</button>
+    <button class="tslot" onclick="setTimeSlot('16',this)">4:00 PM</button>
+    <button class="tslot" onclick="setTimeSlot('17',this)">5:00 PM</button>
+    <button class="tslot" onclick="setTimeSlot('18',this)">6:00 PM</button>
+    <button class="tslot" onclick="setTimeSlot('morning',this)">Morning</button>
+    <button class="tslot" onclick="setTimeSlot('afternoon',this)">Afternoon</button>
+    <button class="tslot" onclick="setTimeSlot('evening',this)">Evening</button>
+  </div>
+
+  <!-- Desktop table -->
+  <div class="data-table-wrap" id="table-wrap">
+    <div class="loading"><div class="spin"></div>Click 🔄 Refresh to load live data from all platforms</div>
+  </div>
+
+  <!-- Mobile cards -->
+  <div class="mobile-cards" id="mobile-cards"></div>
+</div>
+
+<!-- VF REGISTER -->
+<div id="view-register" class="view">
+  <div class="reg-wrap">
+    <div class="reg-hero">
+      <h2>Verified Fan Registration Tracker</h2>
+      <p>Register before the deadline or you miss the presale. No exceptions. Live countdown timers on every show.</p>
+    </div>
+    <div class="info-box">
+      <h3>How Verified Fan works</h3>
+      <div class="step"><span class="step-n">1</span><div style="line-height:1.5;color:var(--t2)"><strong>Register</strong> — click the link before the deadline. Free. Takes 2 minutes.</div></div>
+      <div class="step"><span class="step-n">2</span><div style="line-height:1.5;color:var(--t2)"><strong>Wait</strong> — TM reviews and selects fans. Not everyone gets a code.</div></div>
+      <div class="step"><span class="step-n">3</span><div style="line-height:1.5;color:var(--t2)"><strong>Check email</strong> — your unique code arrives 24-48hrs before presale. Check spam.</div></div>
+      <div class="step"><span class="step-n">4</span><div style="line-height:1.5;color:var(--t2)"><strong>Use the code</strong> — enter it during the presale window. One-time use per account.</div></div>
+    </div>
+    <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:12px;flex-wrap:wrap;gap:8px">
+      <div style="font-size:14px;font-weight:700">Upcoming registration deadlines</div>
+      <div style="display:flex;gap:6px">
+        <button class="tslot on" onclick="setRegFilter('all',this)">All</button>
+        <button class="tslot" onclick="setRegFilter('urgent',this)">🚨 Urgent</button>
+        <button class="tslot" onclick="setRegFilter('open',this)">Open</button>
+        <button class="tslot" onclick="setRegFilter('closed',this)">Closed</button>
+      </div>
+    </div>
+    <div class="reg-grid" id="reg-grid"></div>
+  </div>
 </div>
 
 <!-- SUBMIT -->
 <div id="view-submit" class="view">
   <div class="submit-wrap">
-    <div style="font-size:20px;font-weight:700;margin-bottom:4px">Submit a presale password</div>
-    <div style="font-size:13px;color:var(--text2);margin-bottom:20px">Found a code? Share it with the community. Admin will verify it.</div>
+    <div style="font-size:18px;font-weight:700;margin-bottom:4px">Submit a presale password</div>
+    <div style="font-size:12px;color:var(--t2);margin-bottom:16px">Found a code? Share it with the community. Admin will verify it.</div>
     <div id="sub-alert"></div>
     <div class="two">
-      <div class="fg"><label>Artist *</label><input class="input" id="sa" type="text" placeholder="e.g. Taylor Swift"></div>
-      <div class="fg"><label>Venue *</label><input class="input" id="sv" type="text" placeholder="e.g. SoFi Stadium"></div>
+      <div class="fg"><label>Artist *</label><input class="inp" id="sa" type="text" placeholder="e.g. Taylor Swift"></div>
+      <div class="fg"><label>Venue *</label><input class="inp" id="sv" type="text" placeholder="e.g. SoFi Stadium"></div>
     </div>
     <div class="three">
-      <div class="fg"><label>City</label><input class="input" id="sc" type="text" placeholder="Los Angeles, CA"></div>
-      <div class="fg"><label>Show date</label><input class="input" id="sd" type="date"></div>
-      <div class="fg"><label>Platform</label>
-        <select class="input" id="spl">
-          <option value="">Select...</option>
-          <option>Ticketmaster</option><option>AXS</option><option>Live Nation</option><option>SeatGeek</option><option>Other</option>
-        </select>
-      </div>
+      <div class="fg"><label>City</label><input class="inp" id="sc" type="text" placeholder="Los Angeles, CA"></div>
+      <div class="fg"><label>Show date</label><input class="inp" id="sd" type="date"></div>
+      <div class="fg"><label>Platform</label><select class="inp" id="spl"><option value="">Select...</option><option>Ticketmaster</option><option>AXS</option><option>Live Nation</option><option>Other</option></select></div>
     </div>
     <div class="two">
-      <div class="fg"><label>Presale type *</label>
-        <select class="input" id="stype">
-          <option value="">Select...</option>
-          <option>Verified Fan</option><option>Citi Card</option><option>Artist Presale</option>
-          <option>Radio Presale</option><option>Spotify</option><option>Fan Club</option>
-          <option>Live Nation</option><option>Amex</option><option>Verizon</option><option>Other</option>
-        </select>
-      </div>
-      <div class="fg"><label>Password *</label>
-        <input class="input" id="spw" type="text" style="text-transform:uppercase;font-family:monospace;font-size:15px;letter-spacing:1px" placeholder="e.g. SWIFTIE2024">
-      </div>
+      <div class="fg"><label>Presale type *</label><select class="inp" id="stype2"><option value="">Select...</option><option>Verified Fan</option><option>Citi Card</option><option>Artist Presale</option><option>Radio Presale</option><option>Spotify</option><option>Fan Club</option><option>Live Nation</option><option>Amex</option><option>Verizon</option><option>Other</option></select></div>
+      <div class="fg"><label>Password *</label><input class="inp" id="spw" type="text" style="text-transform:uppercase;font-family:monospace;font-size:14px;letter-spacing:1px" placeholder="e.g. SWIFTIE2024"></div>
     </div>
     <div class="two">
-      <div class="fg"><label>Presale starts</label><input class="input" id="sstart" type="datetime-local"></div>
-      <div class="fg"><label>Presale ends</label><input class="input" id="send" type="datetime-local"></div>
+      <div class="fg"><label>Presale starts</label><input class="inp" id="sstart" type="datetime-local"></div>
+      <div class="fg"><label>Presale ends</label><input class="inp" id="send" type="datetime-local"></div>
     </div>
-    <div class="fg"><label>Where you found it</label>
-      <input class="input" id="ssrc" type="text" placeholder="e.g. Artist fan club email, Twitter, Reddit...">
-    </div>
-    <div style="display:flex;gap:10px">
-      <button class="btn btn-pink" onclick="submitCode()">Submit password</button>
-      <button class="btn" onclick="showView('schedule')">Cancel</button>
-    </div>
-  </div>
-</div>
-
-<!-- BOTTOM NAV -->
-<div class="bottom-nav">
-  <div class="bn-items">
-    <button class="bn-item on" id="bni-schedule" onclick="showView('schedule')"><span class="bn-icon">🎫</span>Schedule</button>
-    <button class="bn-item" id="bni-submit" onclick="showView('submit')"><span class="bn-icon">➕</span>Submit</button>
-    <button class="bn-item" id="bni-account" onclick="showView('account')"><span class="bn-icon">👤</span>Account</button>
+    <div class="fg"><label>Where you found it</label><input class="inp" id="ssrc" type="text" placeholder="e.g. Fan club email, Twitter, Reddit..."></div>
+    <div style="display:flex;gap:10px"><button class="btn btn-pink" onclick="submitCode()">Submit password</button><button class="btn" onclick="showV('schedule')">Cancel</button></div>
   </div>
 </div>
 
 <script>
+const TM_KEY='pLOeuGq2JL05uEGrZG7DuGWu6sh2OnMz';
 const SG_KEY='NTY4NDAxNTd8MTc3NDM4MDE4OC45OTAzNDc2';
 const ADMIN='ADMIN0000';
 let user=null,codes=['DEMO2024','MEMBER001','CONCERT2024','PRESALE99','VIP2025','FREE2026'];
-let allEvents=[],manualCodes=[],activeDay='all',activeSlot='all',revealedPWs={};
+let allRows=[],manualCodes=[],redditCodes=[];
+let activeTimeSlot='all',activeRegFilter='all',revealed={},sortCol='presaleDate',sortAsc=true;
 
-const VENUE_CAPS={
-  'sofi stadium':70240,'madison square garden':20789,'barclays center':19000,
-  'united center':20917,'kia forum':17505,'crypto.com arena':20000,
-  'chase center':18064,'allegiant stadium':65000,'at&t stadium':80000,
-  'nissan stadium':69143,'mercedes-benz stadium':71000,'metlife stadium':82500,
-  'red rocks amphitheatre':9525,'fenway park':37755,'msg':20789,
-  'staples center':20000,'td garden':19156,'madison square':20789,
-  'ball arena':19520,'t-mobile arena':20000,'state farm arena':21000,
-  'american airlines center':19200,'scotiabank arena':19800,'rogers centre':53000,
-  'wembley stadium':90000,'o2 arena':20000,'royal albert hall':5272,
-  'the fillmore':1150,'radio city music hall':5933,'carnegie hall':2804,
-  'brooklyn bowl':600,'bowery ballroom':575,'terminal 5':3000,
-  'irving plaza':1000,'beacon theatre':2894,'radio city':5933,
-};
+// Venue capacity db
+const CAPS={'sofi stadium':70240,'madison square garden':20789,'msg':20789,'barclays center':19000,'united center':20917,'kia forum':17505,'crypto.com arena':20000,'chase center':18064,'allegiant stadium':65000,'at&t stadium':80000,'nissan stadium':69143,'mercedes-benz stadium':71000,'metlife stadium':82500,'red rocks':9525,'fenway park':37755,'td garden':19156,'ball arena':19520,'t-mobile arena':20000,'state farm arena':21000,'american airlines center':19200,'scotiabank arena':19800,'wembley':90000,'o2 arena':20000,'radio city music hall':5933,'beacon theatre':2894,'fillmore':1150,'irving plaza':1000,'terminal 5':3000,'lumen field':68740,'gillette stadium':65878,'nrg stadium':72220,'intuit dome':18000,'climate pledge arena':17100,'rogers centre':53000,'sphere':17600,'allstate arena':18500,'pnc arena':18680,'xcel energy center':17954,'enterprise center':19150,'little caesars arena':19515,'spectrum center':19026};
+function getCap(n){if(!n)return null;const l=n.toLowerCase();for(const[k,v]of Object.entries(CAPS)){if(l.includes(k))return v.toLocaleString()+' capacity';}return null;}
 
-function getCapacity(venueName){
-  if(!venueName)return null;
-  const lower=venueName.toLowerCase();
-  for(const[k,v]of Object.entries(VENUE_CAPS)){
-    if(lower.includes(k))return v.toLocaleString()+' cap';
-  }
-  return null;
-}
+// VF Registration data
+const VF_REGS=[
+  {id:'r1',artist:'TLC & Salt-N-Pepa',tour:"It's Iconic Tour",venue:'Multiple venues',city:'Nationwide',showDate:'2026-08-15',presaleDate:'2026-03-25',deadline:'2026-03-25T23:59:00',url:'https://www.ticketmaster.com',type:'Citi Card',platform:'Ticketmaster',notes:"Citi presale opens TODAY March 25 at 10am local. General onsale March 26. No VF registration needed — just need a Citi card."},
+  {id:'r2',artist:'Jay-Z',tour:'JAŸ-Z 30 & 25',venue:'Yankee Stadium',city:'New York, NY',showDate:'2026-07-10',presaleDate:'2026-03-24',deadline:'2026-03-23T23:59:00',url:'https://www.ticketmaster.com/jay-z-tickets/artist/768011',type:'General Onsale',platform:'Ticketmaster',notes:'General onsale is LIVE NOW. Citi presale ran March 23. Check TM for remaining inventory.'},
+  {id:'r3',artist:'Taylor Swift',tour:'The Eras Tour',venue:'SoFi Stadium',city:'Los Angeles, CA',showDate:'2025-07-18',presaleDate:'2025-06-30',deadline:'2025-06-25T23:59:00',url:'https://www.ticketmaster.com/verifiedfan/register',type:'Verified Fan',platform:'Ticketmaster',notes:'Register at TM then check email 48hrs before presale for your unique code. Each code is one-time use.'},
+  {id:'r4',artist:'Beyoncé',tour:'Cowboy Carter Tour',venue:'Mercedes-Benz Stadium',city:'Atlanta, GA',showDate:'2025-08-30',presaleDate:'2025-07-10',deadline:'2025-07-07T23:59:00',url:'https://www.ticketmaster.com/verifiedfan/register',type:'Verified Fan',platform:'Ticketmaster',notes:'Register separately for each city. Multiple shows likely.'},
+  {id:'r5',artist:'Olivia Rodrigo',tour:'GUTS World Tour',venue:'Barclays Center',city:'Brooklyn, NY',showDate:'2025-08-14',presaleDate:'2025-07-03',deadline:'2025-06-29T23:59:00',url:'https://www.ticketmaster.com/verifiedfan/register',type:'Verified Fan',platform:'Ticketmaster',notes:'Also register for Spotify presale at spotify.com/concerts'},
+  {id:'r6',artist:'Billie Eilish',tour:'Hit Me Hard Tour',venue:'Kia Forum',city:'Inglewood, CA',showDate:'2025-10-05',presaleDate:'2025-07-01',deadline:'2025-06-27T23:59:00',url:'https://www.axs.com',type:'Artist Presale',platform:'AXS',notes:'AXS platform — create account and add payment before presale opens.'},
+  {id:'r7',artist:'SZA',tour:'SOS Tour',venue:'Crypto.com Arena',city:'Los Angeles, CA',showDate:'2025-11-08',presaleDate:'2025-07-06',deadline:'2025-07-03T23:59:00',url:'https://www.ticketmaster.com/verifiedfan/register',type:'Verified Fan',platform:'Ticketmaster',notes:'Register early — SZA VF fills up fast in LA.'},
+  {id:'r8',artist:'Morgan Wallen',tour:'One Thing At A Time',venue:'Nissan Stadium',city:'Nashville, TN',showDate:'2025-09-27',presaleDate:'2025-07-04',deadline:'2025-07-01T23:59:00',url:'https://www.morganwallen.com/tour',type:'Fan Club',platform:'Ticketmaster',notes:'Join the Morgan Wallen Fan Club at morganwallen.com for presale access.'},
+];
 
-const MANUAL_SEED=[
-  {artist:'Taylor Swift',venue:'SoFi Stadium',venueCity:'Los Angeles, CA',platform:'Ticketmaster',type:'Verified Fan',pw:'SWIFTIE2024',start:'2025-06-30T10:00',end:'2025-06-30T22:00',verified:true,showDate:'2025-07-18',url:'https://www.ticketmaster.com/taylor-swift-tickets/artist/1094215'},
-  {artist:'Taylor Swift',venue:'SoFi Stadium',venueCity:'Los Angeles, CA',platform:'Ticketmaster',type:'Citi Card',pw:'CITISWIFT',start:'2025-06-30T12:00',end:'2025-06-30T22:00',verified:true,showDate:'2025-07-18',url:'https://www.ticketmaster.com/taylor-swift-tickets/artist/1094215'},
-  {artist:'Billie Eilish',venue:'Kia Forum',venueCity:'Inglewood, CA',platform:'AXS',type:'Spotify',pw:'HAPPIER4EVER',start:'2025-07-01T09:00',end:'2025-07-01T23:59',verified:true,showDate:'2025-10-05',url:'https://www.axs.com/search?q=billie+eilish'},
-  {artist:'Billie Eilish',venue:'Kia Forum',venueCity:'Inglewood, CA',platform:'AXS',type:'Artist Presale',pw:'BILLIEFAN25',start:'2025-07-01T10:00',end:'2025-07-01T23:59',verified:true,showDate:'2025-10-05',url:'https://www.axs.com/search?q=billie+eilish'},
-  {artist:'Olivia Rodrigo',venue:'Barclays Center',venueCity:'Brooklyn, NY',platform:'Ticketmaster',type:'Verified Fan',pw:'GUTS2025',start:'2025-07-03T10:00',end:'2025-07-03T22:00',verified:true,showDate:'2025-08-14',url:'https://www.ticketmaster.com/olivia-rodrigo-tickets/artist/2797840'},
-  {artist:'Olivia Rodrigo',venue:'Barclays Center',venueCity:'Brooklyn, NY',platform:'Ticketmaster',type:'Citi Card',pw:'CITIZO',start:'2025-07-03T12:00',end:'2025-07-03T22:00',verified:true,showDate:'2025-08-14',url:'https://www.ticketmaster.com/olivia-rodrigo-tickets/artist/2797840'},
-  {artist:'Morgan Wallen',venue:'Nissan Stadium',venueCity:'Nashville, TN',platform:'Ticketmaster',type:'Fan Club',pw:'MORGANFAN25',start:'2025-07-04T10:00',end:'2025-07-04T22:00',verified:true,showDate:'2025-09-27',url:'https://www.ticketmaster.com/morgan-wallen-tickets/artist/2436532'},
-  {artist:'Sabrina Carpenter',venue:'United Center',venueCity:'Chicago, IL',platform:'Ticketmaster',type:'Fan Club',pw:'SHORTNSWEET',start:'2025-07-02T10:00',end:'2025-07-02T23:00',verified:true,showDate:'2025-09-30',url:'https://www.ticketmaster.com/sabrina-carpenter-tickets/artist/2219444'},
-  {artist:'SZA',venue:'Crypto.com Arena',venueCity:'Los Angeles, CA',platform:'Ticketmaster',type:'Verified Fan',pw:'SZAVF25',start:'2025-07-06T10:00',end:'2025-07-06T22:00',verified:true,showDate:'2025-11-08',url:'https://www.ticketmaster.com'},
-  {artist:'Zach Bryan',venue:'AT&T Stadium',venueCity:'Arlington, TX',platform:'Ticketmaster',type:'Artist Presale',pw:'OKLAHOMAZB',start:'2025-07-03T10:00',end:'2025-07-03T22:00',verified:true,showDate:'2025-09-06',url:'https://www.ticketmaster.com'},
+// Manual codes
+const SEED=[
+  {artist:'Taylor Swift',venue:'SoFi Stadium',city:'Los Angeles, CA',platform:'Ticketmaster',type:'Verified Fan',pw:'SWIFTIE2024',presaleStart:'2025-06-30T10:00',presaleEnd:'2025-06-30T22:00',publicSale:'2025-07-02T10:00',verified:true,showDate:'2025-07-18',url:'https://www.ticketmaster.com/taylor-swift-tickets/artist/1094215'},
+  {artist:'Taylor Swift',venue:'SoFi Stadium',city:'Los Angeles, CA',platform:'Ticketmaster',type:'Citi Card',pw:'CITISWIFT',presaleStart:'2025-06-30T12:00',presaleEnd:'2025-06-30T22:00',publicSale:'2025-07-02T10:00',verified:true,showDate:'2025-07-18',url:'https://www.ticketmaster.com/taylor-swift-tickets/artist/1094215'},
+  {artist:'Billie Eilish',venue:'Kia Forum',city:'Inglewood, CA',platform:'AXS',type:'Spotify',pw:'HAPPIER4EVER',presaleStart:'2025-07-01T09:00',presaleEnd:'2025-07-01T23:59',publicSale:'2025-07-03T10:00',verified:true,showDate:'2025-10-05',url:'https://www.axs.com/search?q=billie+eilish'},
+  {artist:'Billie Eilish',venue:'Kia Forum',city:'Inglewood, CA',platform:'AXS',type:'Artist Presale',pw:'BILLIEFAN25',presaleStart:'2025-07-01T10:00',presaleEnd:'2025-07-01T23:59',publicSale:'2025-07-03T10:00',verified:true,showDate:'2025-10-05',url:'https://www.axs.com/search?q=billie+eilish'},
+  {artist:'Olivia Rodrigo',venue:'Barclays Center',city:'Brooklyn, NY',platform:'Ticketmaster',type:'Verified Fan',pw:'GUTS2025',presaleStart:'2025-07-03T10:00',presaleEnd:'2025-07-03T22:00',publicSale:'2025-07-05T10:00',verified:true,showDate:'2025-08-14',url:'https://www.ticketmaster.com/olivia-rodrigo-tickets/artist/2797840'},
+  {artist:'Olivia Rodrigo',venue:'Barclays Center',city:'Brooklyn, NY',platform:'Ticketmaster',type:'Citi Card',pw:'CITIZO',presaleStart:'2025-07-03T12:00',presaleEnd:'2025-07-03T22:00',publicSale:'2025-07-05T10:00',verified:true,showDate:'2025-08-14',url:'https://www.ticketmaster.com/olivia-rodrigo-tickets/artist/2797840'},
+  {artist:'Morgan Wallen',venue:'Nissan Stadium',city:'Nashville, TN',platform:'Ticketmaster',type:'Fan Club',pw:'MORGANFAN25',presaleStart:'2025-07-04T10:00',presaleEnd:'2025-07-04T22:00',publicSale:'2025-07-06T10:00',verified:true,showDate:'2025-09-27',url:'https://www.ticketmaster.com/morgan-wallen-tickets/artist/2436532'},
+  {artist:'Sabrina Carpenter',venue:'United Center',city:'Chicago, IL',platform:'Ticketmaster',type:'Fan Club',pw:'SHORTNSWEET',presaleStart:'2025-07-02T10:00',presaleEnd:'2025-07-02T23:00',publicSale:'2025-07-04T10:00',verified:true,showDate:'2025-09-30',url:'https://www.ticketmaster.com/sabrina-carpenter-tickets/artist/2219444'},
+  {artist:'SZA',venue:'Crypto.com Arena',city:'Los Angeles, CA',platform:'Ticketmaster',type:'Verified Fan',pw:'SZAVF25',presaleStart:'2025-07-06T10:00',presaleEnd:'2025-07-06T22:00',publicSale:'2025-07-08T10:00',verified:true,showDate:'2025-11-08',url:'https://www.ticketmaster.com'},
+  {artist:'Zach Bryan',venue:'AT&T Stadium',city:'Arlington, TX',platform:'Ticketmaster',type:'Artist Presale',pw:'OKLAHOMAZB',presaleStart:'2025-07-03T10:00',presaleEnd:'2025-07-03T22:00',publicSale:'2025-07-05T10:00',verified:true,showDate:'2025-09-06',url:'https://www.ticketmaster.com'},
+  {artist:'Noah Kahan',venue:'Fenway Park',city:'Boston, MA',platform:'Ticketmaster',type:'Verified Fan',pw:'STICKSEASON',presaleStart:'2025-07-05T10:00',presaleEnd:'2025-07-05T22:00',publicSale:'2025-07-07T10:00',verified:true,showDate:'2025-08-23',url:'https://www.ticketmaster.com'},
+  {artist:'Luke Combs',venue:'Lumen Field',city:'Seattle, WA',platform:'Ticketmaster',type:'Fan Club',pw:'COMBS2025',presaleStart:'2025-07-05T10:00',presaleEnd:'2025-07-05T23:00',publicSale:'2025-07-07T10:00',verified:true,showDate:'2025-10-18',url:'https://www.ticketmaster.com'},
 ];
 
 async function ls(k){try{const r=await window.storage?.get(k);return r?JSON.parse(r.value):null}catch(e){return null}}
 async function ss(k,v){try{await window.storage?.set(k,JSON.stringify(v))}catch(e){}}
-
 async function init(){
-  let c=await ls('pp-codes2');if(!c){c=codes;await ss('pp-codes2',c);}codes=c;
-  let mc=await ls('pp-manual2');if(!mc){mc=MANUAL_SEED;await ss('pp-manual2',mc);}manualCodes=mc;
+  let c=await ls('pp-c5');if(!c){c=codes;await ss('pp-c5',c);}codes=c;
+  let mc=await ls('pp-mc5');if(!mc){mc=SEED;await ss('pp-mc5',mc);}manualCodes=mc;
 }
 
-// ===== SEATGEEK =====
-async function loadEvents(){
-  const btn=document.getElementById('refresh-btn');
-  if(btn){btn.textContent='⏳ Loading...';btn.disabled=true;}
-  showLoading();
+// ===== LOAD =====
+async function loadAll(){
+  const btn=document.getElementById('rbtn');btn.textContent='⏳ Loading...';btn.disabled=true;
+  document.getElementById('table-wrap').innerHTML=`<div class="loading"><div class="spin"></div>Pulling live data from Ticketmaster, SeatGeek & Reddit...</div>`;
+  document.getElementById('mobile-cards').innerHTML='';
+  document.getElementById('refresh-status').textContent='Loading...';
+  const [tmData,sgData]=await Promise.allSettled([fetchTM(),fetchSG()]);
+  await fetchReddit();
+  buildRows(tmData.value||[],sgData.value||[]);
+  renderTable();
+  btn.textContent='🔄 Refresh data';btn.disabled=false;
+  document.getElementById('refresh-status').textContent=`Last updated: ${new Date().toLocaleTimeString()}`;
+}
 
+async function fetchTM(){
   try{
-    const today=new Date();
-    const future=new Date(today);future.setDate(future.getDate()+30);
-    const from=today.toISOString().split('T')[0];
-    const to=future.toISOString().split('T')[0];
+    const today=new Date().toISOString().split('T')[0];
+    const future=new Date();future.setDate(future.getDate()+30);
+    const url=`https://app.ticketmaster.com/discovery/v2/events.json?apikey=${TM_KEY}&countryCode=US&classificationName=music&onsaleStartDateTime=${today}T00:00:00Z&onsaleEndDateTime=${future.toISOString().split('T')[0]}T23:59:59Z&size=200&sort=date,asc`;
+    const res=await fetch(url);if(!res.ok)throw new Error(res.status);
+    const d=await res.json();return d._embedded?.events||[];
+  }catch(e){console.warn('TM:',e);return[];}
+}
 
-    const url=`https://api.seatgeek.com/2/events?client_id=${SG_KEY}&datetime_utc.gte=${from}&datetime_utc.lte=${to}&per_page=100&sort=datetime_utc.asc`;
-    const res=await fetch(url);
-    if(!res.ok)throw new Error('SG API '+res.status);
-    const data=await res.json();
-    allEvents=data.events||[];
-    updateStats();
-    renderEvents();
-  }catch(err){
-    console.error(err);
-    // Show manual codes only
-    allEvents=[];
-    updateStats();
-    renderEvents();
-  }finally{
-    if(btn){btn.textContent='🔄 Refresh';btn.disabled=false;}
+async function fetchSG(){
+  try{
+    const today=new Date().toISOString().split('T')[0];
+    const future=new Date();future.setDate(future.getDate()+30);
+    const url=`https://api.seatgeek.com/2/events?client_id=${SG_KEY}&datetime_utc.gte=${today}&datetime_utc.lte=${future.toISOString().split('T')[0]}&per_page=200&sort=datetime_utc.asc&type=concert`;
+    const res=await fetch(url);if(!res.ok)throw new Error(res.status);
+    const d=await res.json();return d.events||[];
+  }catch(e){console.warn('SG:',e);return[];}
+}
+
+async function fetchReddit(){
+  redditCodes=[];
+  const subs=['concerttickets','TicketMasterHelp','taytay','beyonce'];
+  for(const sub of subs){
+    try{
+      const res=await fetch(`https://www.reddit.com/r/${sub}/new.json?limit=25`,{headers:{'User-Agent':'PresalePass/1.0'}});
+      if(!res.ok)continue;
+      const d=await res.json();
+      for(const p of(d?.data?.children||[])){
+        const pd=p.data;
+        const text=((pd.title||'')+' '+(pd.selftext||'')).toLowerCase();
+        const hasKw=['presale code','presale password','vf code','verified fan code','citi presale'].some(k=>text.includes(k));
+        if(!hasKw)continue;
+        const matches=[...(pd.title+' '+(pd.selftext||'')).matchAll(/\b([A-Z][A-Z0-9]{5,19})\b/g)];
+        for(const m of matches){
+          const pw=m[1];
+          if(['VERIFIED','PRESALE','TICKETMASTER','THE','FOR','ARTIST','WITH','THIS'].includes(pw))continue;
+          redditCodes.push({pw,source:`r/${sub}`,title:pd.title,url:`https://reddit.com${pd.permalink}`,score:pd.score});
+        }
+      }
+    }catch(e){continue;}
   }
+  const seen=new Set();
+  redditCodes=redditCodes.filter(r=>{if(seen.has(r.pw))return false;seen.add(r.pw);return true;});
+  document.getElementById('st-reddit').textContent=redditCodes.length;
 }
 
-function showLoading(){
-  document.getElementById('events-container').innerHTML=`<div class="loading"><div class="spinner"></div>Loading live events from all platforms...</div>`;
-}
+// Build unified rows
+function buildRows(tmEvents,sgEvents){
+  allRows=[];
+  const todayStr=new Date().toISOString().split('T')[0];
 
-function updateStats(){
-  const today=new Date().toISOString().split('T')[0];
-  const weekOut=new Date();weekOut.setDate(weekOut.getDate()+7);
-  const todayCount=allEvents.filter(e=>e.datetime_local?.startsWith(today)).length;
-  const weekCount=allEvents.filter(e=>{const d=new Date(e.datetime_local);return d<=weekOut;}).length;
-  const codesCount=manualCodes.filter(c=>c.pw).length;
-  document.getElementById('st-total').textContent=allEvents.length||manualCodes.length;
+  // TM events
+  tmEvents.forEach(e=>{
+    const v=e._embedded?.venues?.[0];
+    const presales=e.sales?.presales||[];
+    const onsaleDate=e.dates?.start?.localDate||'';
+    const onsaleTime=e.dates?.start?.localTime||'10:00:00';
+    const publicSale=e.dates?.start;
+
+    if(presales.length){
+      presales.forEach(p=>{
+        const mc=findMatchCode(e.name);
+        const rc=findRedditCode(e.name);
+        allRows.push({
+          id:e.id+'-'+p.description,
+          name:e.name,
+          venue:v?.name||'TBD',
+          city:(v?.city?.name||'')+(v?.state?.stateCode?', '+v.state.stateCode:''),
+          cap:getCap(v?.name||''),
+          eventDate:onsaleDate,
+          presaleType:p.name||'Presale',
+          presaleDate:p.startDateTime||onsaleDate+'T'+onsaleTime,
+          presaleEnd:p.endDateTime||'',
+          publicSaleDate:onsaleDate+'T'+onsaleTime,
+          platform:'Ticketmaster',
+          url:e.url||'https://ticketmaster.com',
+          pw:mc?.pw||rc?.pw||'',
+          pwType:mc?'verified':rc?'reddit':'',
+          pwSource:mc?mc.type:rc?`Reddit (${rc.source})`:'',
+          vfReg:VF_REGS.find(r=>e.name.toLowerCase().includes(r.artist.toLowerCase().split(' ')[0])),
+          isToday:onsaleDate===todayStr,
+          price:e.priceRanges?.[0]?.min||null,
+        });
+      });
+    } else {
+      const mc=findMatchCode(e.name);const rc=findRedditCode(e.name);
+      allRows.push({id:e.id,name:e.name,venue:v?.name||'TBD',city:(v?.city?.name||'')+(v?.state?.stateCode?', '+v.state.stateCode:''),cap:getCap(v?.name||''),eventDate:onsaleDate,presaleType:'General onsale',presaleDate:onsaleDate+'T'+onsaleTime,presaleEnd:'',publicSaleDate:onsaleDate+'T'+onsaleTime,platform:'Ticketmaster',url:e.url||'https://ticketmaster.com',pw:mc?.pw||rc?.pw||'',pwType:mc?'verified':rc?'reddit':'',pwSource:mc?mc.type:rc?`Reddit (${rc.source})`:'',vfReg:VF_REGS.find(r=>e.name.toLowerCase().includes(r.artist.toLowerCase().split(' ')[0])),isToday:onsaleDate===todayStr,price:e.priceRanges?.[0]?.min||null});
+    }
+  });
+
+  // SG events (dedupe)
+  const tmNames=new Set(tmEvents.map(e=>e.name.toLowerCase().split(' ')[0]));
+  sgEvents.forEach(e=>{
+    const t=(e.title||'').toLowerCase();
+    if(tmNames.has(t.split(' ')[0]))return;
+    const v=e.venue||{};
+    const dt=e.datetime_local||'';
+    const dateStr=dt.split('T')[0]||'';
+    const plat=getSGPlatform(e.url||'');
+    const mc=findMatchCode(e.title);const rc=findRedditCode(e.title);
+    allRows.push({id:'sg-'+e.id,name:e.title,venue:v.name||'TBD',city:(v.city||'')+(v.state?', '+v.state:''),cap:getCap(v.name||''),eventDate:dateStr,presaleType:mc?.type||'Show',presaleDate:dt,presaleEnd:'',publicSaleDate:dt,platform:plat.name,url:e.url||'#',pw:mc?.pw||rc?.pw||'',pwType:mc?'verified':rc?'reddit':'',pwSource:mc?mc.type:rc?`Reddit (${rc.source})`:'',vfReg:null,isToday:dateStr===todayStr,price:e.stats?.lowest_price||null});
+  });
+
+  // Manual codes not in live data
+  const liveNames=new Set(allRows.map(r=>r.name.toLowerCase().split(' ')[0]));
+  manualCodes.forEach(mc=>{
+    if(liveNames.has(mc.artist.toLowerCase().split(' ')[0]))return;
+    allRows.push({id:'mc-'+mc.artist+mc.type,name:mc.artist,venue:mc.venue,city:mc.city||'',cap:getCap(mc.venue),eventDate:mc.showDate||'',presaleType:mc.type,presaleDate:mc.presaleStart||'',presaleEnd:mc.presaleEnd||'',publicSaleDate:mc.publicSale||'',platform:mc.platform,url:mc.url||'https://ticketmaster.com',pw:mc.pw,pwType:'verified',pwSource:mc.type,vfReg:null,isToday:false,price:null});
+  });
+
+  // Update stats
+  const todayCount=allRows.filter(r=>r.isToday).length;
+  const codesCount=allRows.filter(r=>r.pw).length;
+  document.getElementById('st-total').textContent=allRows.length;
   document.getElementById('st-today').textContent=todayCount;
-  document.getElementById('st-week').textContent=weekCount;
   document.getElementById('st-codes').textContent=codesCount;
 }
 
-function getPlatform(e){
-  const url=(e.url||'').toLowerCase();
-  const venue=(e.venue?.name||'').toLowerCase();
-  if(url.includes('ticketmaster.com'))return{name:'Ticketmaster',cls:'tag-tm',color:'#026CDF',buyText:'Buy on TM'};
-  if(url.includes('axs.com'))return{name:'AXS',cls:'tag-axs',color:'#7c3aed',buyText:'Buy on AXS'};
-  if(url.includes('livenation.com'))return{name:'Live Nation',cls:'tag-ln',color:'#e65c00',buyText:'Buy on LN'};
-  return{name:'SeatGeek',cls:'tag-sg',color:'#16a34a',buyText:'View tickets'};
-}
+function findMatchCode(name){return manualCodes.find(c=>name.toLowerCase().includes(c.artist.toLowerCase())||c.artist.toLowerCase().includes(name.toLowerCase().split(' ')[0]));}
+function findRedditCode(name){if(!redditCodes.length)return null;const f=name.toLowerCase().split(' ')[0];return redditCodes.find(r=>(r.title||'').toLowerCase().includes(f))||null;}
+function getSGPlatform(url){const u=(url||'').toLowerCase();if(u.includes('ticketmaster'))return{name:'Ticketmaster'};if(u.includes('axs.com'))return{name:'AXS'};if(u.includes('livenation'))return{name:'Live Nation'};return{name:'SeatGeek'};}
 
-function getShowStatus(e){
-  const today=new Date();today.setHours(0,0,0,0);
-  const tomorrow=new Date(today);tomorrow.setDate(tomorrow.getDate()+1);
-  if(!e.datetime_local)return{label:'Date TBD',cls:'sb-upcoming'};
-  const d=new Date(e.datetime_local);d.setHours(0,0,0,0);
-  if(d.getTime()===today.getTime())return{label:'Show today',cls:'sb-live'};
-  if(d.getTime()===tomorrow.getTime())return{label:'Show tomorrow',cls:'sb-today'};
-  return{label:fmtDateFull(e.datetime_local),cls:'sb-upcoming'};
-}
-
-function fmtDateFull(iso){
-  if(!iso)return'';
-  const d=new Date(iso);
-  return d.toLocaleDateString('en-US',{weekday:'short',month:'short',day:'numeric',year:'numeric'});
-}
-function fmtTime(iso){
-  if(!iso)return'';
-  const d=new Date(iso);
-  return d.toLocaleTimeString('en-US',{hour:'numeric',minute:'2-digit',hour12:true});
-}
-function fmtDateShort(iso){
-  if(!iso)return'';
-  const d=new Date(iso+'T12:00:00');
-  return d.toLocaleDateString('en-US',{month:'short',day:'numeric'});
-}
-function pbCls(t){
-  const m={'Verified Fan':'pb-vf','Citi Card':'pb-citi','Artist Presale':'pb-artist','Radio Presale':'pb-radio','Spotify':'pb-spotify','Fan Club':'pb-fan','Live Nation':'pb-ln','Amex':'pb-citi','Verizon':'pb-other'};
-  return m[t]||'pb-other';
-}
-function inSlot(h){
-  if(activeSlot==='all')return true;
-  if(activeSlot==='morning')return h>=6&&h<11;
-  if(activeSlot==='noon')return h>=11&&h<13;
-  if(activeSlot==='afternoon')return h>=13&&h<17;
-  if(activeSlot==='evening')return h>=17;
-  return true;
-}
-
-function renderEvents(){
-  const q=(document.getElementById('fsearch')?.value||'').toLowerCase();
-  const platF=(document.getElementById('fp')?.value||'').toLowerCase();
-  const genreF=(document.getElementById('fg')?.value||'').toLowerCase();
+// ===== RENDER TABLE =====
+function renderTable(){
+  const q=(document.getElementById('fsrch')?.value||'').toLowerCase();
+  const pf=(document.getElementById('fp')?.value||'').toLowerCase();
+  const fday=document.getElementById('fday')?.value||'all';
+  const ftype=document.getElementById('ftype')?.value||'';
+  const onlyCodes=document.getElementById('only-codes')?.checked;
   const today=new Date();today.setHours(0,0,0,0);
   const tomorrow=new Date(today);tomorrow.setDate(tomorrow.getDate()+1);
   const weekOut=new Date(today);weekOut.setDate(weekOut.getDate()+7);
@@ -492,224 +609,226 @@ function renderEvents(){
   const todayStr=today.toISOString().split('T')[0];
   const tomorrowStr=tomorrow.toISOString().split('T')[0];
 
-  // Filter SG events
-  let sgFiltered=allEvents.filter(e=>{
-    if(q&&!(e.title+' '+(e.venue?.name||'')+' '+(e.venue?.city||'')+(e.venue?.state||'')).toLowerCase().includes(q))return false;
-    const plat=getPlatform(e).name.toLowerCase();
-    if(platF&&!plat.includes(platF))return false;
-    if(genreF&&e.type&&!e.type.toLowerCase().includes(genreF))return false;
-    const eDate=e.datetime_local?.split('T')[0]||'';
-    const d=new Date(e.datetime_local);
-    if(activeDay==='today'&&eDate!==todayStr)return false;
-    if(activeDay==='tomorrow'&&eDate!==tomorrowStr)return false;
-    if(activeDay==='week'&&d>weekOut)return false;
-    if(activeDay==='month'&&d>monthOut)return false;
-    if(activeSlot!=='all'){const h=parseInt(e.datetime_local?.split('T')[1]?.split(':')[0]||0);if(!inSlot(h))return false;}
+  let rows=allRows.filter(r=>{
+    if(q&&!(r.name+' '+r.venue+' '+r.city).toLowerCase().includes(q))return false;
+    if(pf&&!r.platform.toLowerCase().includes(pf))return false;
+    if(ftype&&r.presaleType!==ftype)return false;
+    if(onlyCodes&&!r.pw)return false;
+    const d=r.presaleDate?new Date(r.presaleDate):null;
+    const dateStr=r.presaleDate?.split('T')[0]||'';
+    if(fday==='today'&&dateStr!==todayStr)return false;
+    if(fday==='tomorrow'&&dateStr!==tomorrowStr)return false;
+    if(fday==='week'&&d&&d>weekOut)return false;
+    if(fday==='month'&&d&&d>monthOut)return false;
+    if(activeTimeSlot!=='all'&&r.presaleDate){
+      const h=parseInt(r.presaleDate.split('T')[1]?.split(':')[0]||0);
+      if(activeTimeSlot==='morning'&&!(h>=6&&h<11))return false;
+      if(activeTimeSlot==='afternoon'&&!(h>=12&&h<17))return false;
+      if(activeTimeSlot==='evening'&&!(h>=17))return false;
+      if(!isNaN(parseInt(activeTimeSlot))&&h!==parseInt(activeTimeSlot))return false;
+    }
     return true;
   });
 
-  // Filter manual codes
-  let manFiltered=manualCodes.filter(c=>{
-    if(q&&!(c.artist+' '+c.venue+' '+(c.venueCity||'')).toLowerCase().includes(q))return false;
-    if(platF&&!(c.platform||'').toLowerCase().includes(platF))return false;
-    return true;
+  // Sort
+  rows.sort((a,b)=>{
+    let av=a[sortCol]||'',bv=b[sortCol]||'';
+    if(sortCol==='presaleDate'||sortCol==='publicSaleDate'||sortCol==='eventDate'){av=av||'9999';bv=bv||'9999';}
+    const cmp=av<bv?-1:av>bv?1:0;
+    return sortAsc?cmp:-cmp;
   });
 
-  const container=document.getElementById('events-container');
-  if(!sgFiltered.length&&!manFiltered.length){
-    container.innerHTML='<div class="empty">No events found. Try different filters or hit 🔄 Refresh.</div>';
-    return;
-  }
+  document.getElementById('found-ct').textContent=`${rows.length} event${rows.length!==1?'s':''}`;
 
-  let html='';
+  // Desktop table
+  const wrap=document.getElementById('table-wrap');
+  if(!rows.length){wrap.innerHTML='<div class="empty">No events found. Try different filters or click 🔄 Refresh to load live data.</div>';document.getElementById('mobile-cards').innerHTML='';return;}
 
-  // Today's shows banner
-  const todayShows=sgFiltered.filter(e=>e.datetime_local?.startsWith(todayStr));
-  if(todayShows.length){
-    html+=`<div class="live-banner"><span class="pulse"></span><strong>${todayShows.length} show${todayShows.length!==1?'s':''} today</strong> — ${new Date().toLocaleDateString('en-US',{weekday:'long',month:'long',day:'numeric'})}</div>`;
-  }
+  const sa=s=>`<span class="sort-arrow">${sortCol===s?(sortAsc?'▲':'▼'):'↕'}</span>`;
+  wrap.innerHTML=`<table class="data-table">
+    <thead><tr>
+      <th onclick="setSort('name')">Event Name${sa('name')}</th>
+      <th onclick="setSort('presaleType')">Presale Type${sa('presaleType')}</th>
+      <th onclick="setSort('venue')">Venue${sa('venue')}</th>
+      <th onclick="setSort('city')">City${sa('city')}</th>
+      <th onclick="setSort('eventDate')">Show Date${sa('eventDate')}</th>
+      <th onclick="setSort('presaleDate')">Presale Starts${sa('presaleDate')}</th>
+      <th onclick="setSort('presaleEnd')">Presale Ends${sa('presaleEnd')}</th>
+      <th onclick="setSort('publicSaleDate')">Public Onsale${sa('publicSaleDate')}</th>
+      <th>Password</th>
+      <th>Links</th>
+    </tr></thead>
+    <tbody>${rows.map(r=>renderRow(r)).join('')}</tbody>
+  </table>`;
 
-  // Community codes section (always show if we have them)
-  if(manFiltered.length&&(activeDay==='all'||activeDay==='week'||activeDay==='month')){
-    // Group by artist
-    const byArtist={};
-    manFiltered.forEach(c=>{
-      if(!byArtist[c.artist])byArtist[c.artist]={codes:[],venue:c.venue,venueCity:c.venueCity,platform:c.platform,showDate:c.showDate,url:c.url};
-      byArtist[c.artist].codes.push(c);
-    });
-    html+=`<div class="section-hdr">Presale codes on file <span class="ct">${manFiltered.length} codes · ${Object.keys(byArtist).length} artists</span></div>`;
-    html+=Object.entries(byArtist).map(([artist,{codes,venue,venueCity,platform,showDate,url}])=>{
-      const cap=getCapacity(venue);
-      const platInfo=platform==='AXS'?{name:'AXS',cls:'tag-axs',color:'#7c3aed',buyText:'Buy on AXS'}:platform==='Live Nation'?{name:'Live Nation',cls:'tag-ln',color:'#e65c00',buyText:'Buy on LN'}:{name:'Ticketmaster',cls:'tag-tm',color:'#026CDF',buyText:'Buy on TM'};
-      return`<div class="eblock has-code">
-        <div class="etop">
-          <div class="eartist">
-            <span class="artist-name">${artist}</span>
-            <span class="status-badge sb-upcoming">${showDate?'Show: '+fmtDateShort(showDate):''}</span>
-          </div>
-          <div class="emeta">
-            <span class="vname">${venue}<div class="tip">${cap||venue}</div></span>
-            ${venueCity?`<span class="tag" style="margin-left:6px">📍 ${venueCity}</span>`:''}
-            <span class="tag ${platInfo.cls}">${platInfo.name}</span>
-          </div>
-        </div>
-        ${codes.map((c,i)=>{
-          const uid=`m-${artist.replace(/\W/g,'')}-${i}`;
-          return`<div class="prow">
-            <div class="ptime">${c.start?fmtTime(c.start):''}</div>
-            <span class="pbadge ${pbCls(c.type)}">${c.type}</span>
-            ${c.verified?`<span style="display:flex;align-items:center;font-size:10px;color:var(--green);flex-shrink:0"><span class="vdot"></span>Verified</span>`:''}
-            <div class="pw-wrap">
-              <span class="${revealedPWs[uid]?'pw-shown':'pw-hidden'}" id="pw-${uid}" onclick="revPW('${uid}','${c.pw}')">${revealedPWs[uid]?c.pw:'••••••••'}</span>
-              <button class="copy-btn" id="cp-${uid}" onclick="cpPW('${c.pw}','${uid}')">Copy</button>
-            </div>
-          </div>`;
-        }).join('')}
-        <div class="ticket-links">
-          <a class="tlink tl-presale" href="${codes[0].url||'#'}" target="_blank">🎟 Presale page</a>
-          <a class="tlink" style="background:${platInfo.color};color:#fff" href="${codes[0].url||'#'}" target="_blank">${platInfo.buyText}</a>
-        </div>
-      </div>`;
-    }).join('');
-  }
-
-  // Live events from SeatGeek
-  if(sgFiltered.length){
-    html+=`<div class="section-hdr" style="margin-top:${manFiltered.length?'20px':'0'}">Live events — all platforms <span class="ct">${sgFiltered.length} events</span></div>`;
-    html+=sgFiltered.map(e=>{
-      const platInfo=getPlatform(e);
-      const status=getShowStatus(e);
-      const venueName=e.venue?.name||'TBD';
-      const venueCity=e.venue?.city?(e.venue.city+(e.venue.state?', '+e.venue.state:'')):'';
-      const cap=getCapacity(venueName);
-      const showTime=e.datetime_local?fmtTime(e.datetime_local):'TBD';
-      const lowestPrice=e.stats?.lowest_price;
-
-      // Find matching manual code
-      const matchCode=manualCodes.find(c=>
-        e.title.toLowerCase().includes(c.artist.toLowerCase())||
-        c.artist.toLowerCase().includes(e.title.toLowerCase().split(' ')[0])
-      );
-
-      return`<div class="eblock${matchCode?' has-code':''}">
-        <div class="etop">
-          <div class="eartist">
-            <span class="artist-name">${e.title}</span>
-            <span class="status-badge ${status.cls}">${status.label}</span>
-          </div>
-          <div class="emeta">
-            <span class="vname">${venueName}<div class="tip">${cap||venueName}</div></span>
-            ${venueCity?`<span class="tag" style="margin-left:6px">📍 ${venueCity}</span>`:''}
-            <span class="tag ${platInfo.cls}">${platInfo.name}</span>
-            ${lowestPrice?`<span class="tag">From $${lowestPrice}</span>`:''}
-          </div>
-        </div>
-        ${matchCode?`<div class="prow">
-          <div class="ptime">${matchCode.start?fmtTime(matchCode.start):showTime}</div>
-          <span class="pbadge ${pbCls(matchCode.type)}">${matchCode.type}</span>
-          <span style="display:flex;align-items:center;font-size:10px;color:var(--green);flex-shrink:0"><span class="vdot"></span>Verified</span>
-          <div class="pw-wrap">
-            <span class="${revealedPWs['sg-'+e.id]?'pw-shown':'pw-hidden'}" id="pw-sg-${e.id}" onclick="revPW('sg-${e.id}','${matchCode.pw}')">${revealedPWs['sg-'+e.id]?matchCode.pw:'••••••••'}</span>
-            <button class="copy-btn" id="cp-sg-${e.id}" onclick="cpPW('${matchCode.pw}','sg-${e.id}')">Copy</button>
-          </div>
-        </div>`:`<div class="prow">
-          <div class="ptime">${showTime}</div>
-          <span class="no-pw">No presale code yet</span>
-          <button class="submit-btn" onclick="prefill('${e.title.replace(/'/g,"\\'")}','${venueName.replace(/'/g,"\\'")}','${venueCity}')">+ Submit code</button>
-        </div>`}
-        <div class="ticket-links">
-          <a class="tlink tl-presale" href="${e.url||'#'}" target="_blank">🎟 Presale page</a>
-          <a class="tlink" style="background:${platInfo.color};color:#fff" href="${e.url||'#'}" target="_blank">${platInfo.buyText}</a>
-          <a class="tlink tl-sg" href="${e.url||'#'}" target="_blank">SeatGeek</a>
-        </div>
-      </div>`;
-    }).join('');
-  }
-
-  container.innerHTML=html;
+  // Mobile cards
+  document.getElementById('mobile-cards').innerHTML=rows.map(r=>`
+    <div class="mc${r.pw?' has-code':''}">
+      <div class="mc-top">
+        <div><div class="mc-artist">${r.name}</div><div class="mc-meta">${r.venue}${r.city?' · '+r.city:''} · <span style="font-size:10px;padding:1px 5px;border-radius:3px;${platStyle(r.platform)}">${r.platform}</span></div></div>
+        ${r.isToday?'<span style="font-size:10px;font-weight:700;color:var(--pink)">TODAY</span>':''}
+      </div>
+      <div style="font-size:11px;color:var(--t2);margin-bottom:7px">
+        ${r.presaleDate?`Presale: <strong>${fmtDT(r.presaleDate)}</strong>`:''}
+        ${r.publicSaleDate&&r.publicSaleDate!==r.presaleDate?` · Public: ${fmtDT(r.publicSaleDate)}`:''}
+      </div>
+      ${r.pw?`<div class="mc-pw">
+        <span class="pbadge2">${r.presaleType}</span>
+        <span class="${revealed['mob-'+r.id]?'pw-shown':'pw-hidden'}" id="pw-mob-${r.id}" onclick="revPW('mob-${r.id}','${r.pw}')">${revealed['mob-'+r.id]?r.pw:'••••••••'}</span>
+        <button class="cpbtn${revealed['mob-cp-'+r.id]?' copied':''}" id="cp-mob-${r.id}" onclick="cpPW('${r.pw}','mob-cp-${r.id}')">Copy</button>
+        ${r.pwType==='reddit'?`<span class="reddit-tag">Reddit</span>`:''}
+      </div>`:`<div style="font-size:11px;color:var(--t3);font-style:italic">No code yet <button class="sub-mini" onclick="prefill('${r.name.replace(/'/g,"\\'")}','${r.venue.replace(/'/g,"\\'")}','${r.city}')">Submit</button></div>`}
+      <div class="mc-links">
+        <a class="lnk lnk-pre" href="${r.url}" target="_blank">🎟 Presale</a>
+        <a class="lnk ${r.platform==='AXS'?'lnk-axs':'lnk-tm'}" href="${r.url}" target="_blank">${r.platform==='AXS'?'AXS':'TM'}</a>
+        ${r.vfReg?`<a class="lnk lnk-reg" href="${r.vfReg.url}" target="_blank">📋 Register</a>`:''}
+      </div>
+    </div>`).join('');
 }
 
-function prefill(artist,venue,city){
-  showView('submit');
-  setTimeout(()=>{
-    document.getElementById('sa').value=artist;
-    document.getElementById('sv').value=venue;
-    document.getElementById('sc').value=city;
-    document.getElementById('spw').focus();
-  },50);
+function renderRow(r){
+  const uid=r.id.replace(/[^a-zA-Z0-9]/g,'');
+  const isToday=r.presaleDate?.split('T')[0]===new Date().toISOString().split('T')[0];
+  return`<tr class="${r.pw?'has-code':''}${r.isToday?' onsale-now':''}">
+    <td class="wrap">
+      <div class="ev-name"><a href="${r.url}" target="_blank">${r.name}</a></div>
+      <div style="display:flex;gap:3px;margin-top:2px;flex-wrap:wrap">
+        <span class="plat-tag ${r.platform==='AXS'?'pt-axs':r.platform==='Live Nation'?'pt-ln':r.platform==='SeatGeek'?'pt-sg':'pt-tm'}">${r.platform}</span>
+        ${r.isToday?'<span class="badge b-hot">TODAY</span>':''}
+        ${r.pw&&r.pwType==='verified'?'<span class="badge b-first">VERIFIED</span>':''}
+        ${r.pw&&r.pwType==='reddit'?'<span class="badge b-recent">REDDIT</span>':''}
+        ${r.vfReg?'<span class="badge b-vf">VF REG</span>':''}
+        ${r.price?`<span style="font-size:10px;color:var(--t3)">From $${Math.round(r.price)}</span>`:''}
+      </div>
+    </td>
+    <td><span style="font-size:11px;padding:2px 6px;border-radius:4px;background:#f0f0f0;color:var(--t2);white-space:nowrap">${r.presaleType}</span></td>
+    <td class="venue-cell">${r.cap?`<span class="tip">${r.cap}</span>`:''}<span title="${r.venue}">${r.venue}</span></td>
+    <td class="city-cell">${r.city}</td>
+    <td class="date-cell">${r.eventDate?fmtDate(r.eventDate):''}</td>
+    <td class="presale-cell${isToday?' today':''}"><strong>${r.presaleDate?fmtDT(r.presaleDate):'—'}</strong></td>
+    <td class="date-cell">${r.presaleEnd?fmtDT(r.presaleEnd):'—'}</td>
+    <td class="public-cell">${r.publicSaleDate&&r.publicSaleDate!==r.presaleDate?fmtDT(r.publicSaleDate):'—'}</td>
+    <td>
+      ${r.pw?`<div class="code-cell">
+        ${r.pwType==='reddit'?`<span class="reddit-tag">Reddit</span>`:''}
+        <span class="${revealed[uid]?'pw-shown':'pw-hidden'}" id="pw-${uid}" onclick="revPW('${uid}','${r.pw}')">${revealed[uid]?r.pw:'••••••'}</span>
+        <button class="cpbtn" id="cp-${uid}" onclick="cpPW('${r.pw}','${uid}')">Copy</button>
+      </div>`:`<div class="code-cell"><span class="no-code">No code</span><button class="sub-mini" onclick="prefill('${r.name.replace(/'/g,"\\'")}','${r.venue.replace(/'/g,"\\'")}','${r.city}')">+Submit</button></div>`}
+    </td>
+    <td>
+      <div class="links-cell">
+        <a class="lnk lnk-pre" href="${r.url}" target="_blank">Presale</a>
+        <a class="lnk ${r.platform==='AXS'?'lnk-axs':'lnk-tm'}" href="${r.url}" target="_blank">${r.platform==='AXS'?'AXS':'TM'}</a>
+        ${r.vfReg?`<a class="lnk lnk-reg" href="${r.vfReg.url}" target="_blank">Register</a>`:''}
+      </div>
+    </td>
+  </tr>`;
 }
 
-function setDay(d,el){activeDay=d;document.querySelectorAll('#day-pills .pill').forEach(p=>p.classList.remove('on'));el.classList.add('on');renderEvents();}
-function setSlot(s,el){activeSlot=s;document.querySelectorAll('#slot-pills .pill').forEach(p=>p.classList.remove('on'));el.classList.add('on');renderEvents();}
+function platStyle(p){if(p==='AXS')return'background:#f3e8ff;color:#581c87';if(p==='Live Nation')return'background:#fff7ed;color:#7c2d12';return'background:#e8f0fe;color:#1a56db';}
 
-function revPW(uid,pw){
-  revealedPWs[uid]=!revealedPWs[uid];
-  const el=document.getElementById('pw-'+uid);
-  if(el){el.textContent=revealedPWs[uid]?pw:'••••••••';el.className=revealedPWs[uid]?'pw-shown':'pw-hidden';}
+function setSort(col){if(sortCol===col)sortAsc=!sortAsc;else{sortCol=col;sortAsc=true;}renderTable();}
+function setTimeSlot(s,el){activeTimeSlot=s;document.querySelectorAll('.tslot').forEach(t=>t.classList.remove('on'));el.classList.add('on');renderTable();}
+
+// ===== VF REGISTER =====
+function renderRegPage(){
+  const now=new Date();
+  let regs=VF_REGS.filter(v=>{
+    const dl=new Date(v.deadline);const hrs=(dl-now)/(1000*60*60);
+    if(activeRegFilter==='urgent')return hrs>0&&hrs<=48;
+    if(activeRegFilter==='open')return hrs>0;
+    if(activeRegFilter==='closed')return hrs<=0;
+    return true;
+  }).sort((a,b)=>new Date(a.deadline)-new Date(b.deadline));
+
+  document.getElementById('reg-grid').innerHTML=regs.map(v=>{
+    const dl=new Date(v.deadline);const now2=new Date();
+    const hrs=(dl-now2)/(1000*60*60);const days=Math.ceil(hrs/24);
+    const closed=hrs<=0;const urgent=hrs>0&&hrs<=48;const closing=hrs>48&&hrs<=96;
+    const cls=closed?'closed':urgent?'urgent':closing?'closing':'open';
+    const bcls=closed?'rcb-cl':urgent?'rcb-u':closing?'rcb-c':'rcb-o';
+    const dlval=closed?'Closed':urgent?`${Math.round(hrs)}h left`:`${days}d left`;
+    const dlcls=closed?'':urgent?'urgent':closing?'closing':'open';
+    return`<div class="reg-card ${cls}">
+      <div class="rc-top">
+        <div class="rc-artist">${v.artist}</div>
+        <div class="rc-venue">${v.venue} · ${v.city}</div>
+        <div class="rc-badges">
+          <span class="rcb ${bcls}">${closed?'Closed':urgent?'🚨 Urgent':closing?'Closing soon':'Open'}</span>
+          <span class="rcb rcb-vf">${v.type}</span>
+        </div>
+        <div class="rc-notes">${v.notes}</div>
+      </div>
+      <div class="rc-bottom">
+        <div class="rc-deadline">
+          <div class="rc-dl-label">Registration deadline</div>
+          <div class="rc-dl-val ${dlcls}">${closed?'Closed':dl.toLocaleDateString('en-US',{month:'short',day:'numeric',hour:'numeric',minute:'2-digit'})}</div>
+        </div>
+        <div style="text-align:right">
+          <div class="rc-dl-label">Time left</div>
+          <div class="rc-timer" id="timer-${v.id}">${dlval}</div>
+        </div>
+      </div>
+      ${!closed?`<div style="padding:10px 13px;border-top:1px solid var(--border);display:flex;gap:7px">
+        <a class="reg-btn${v.platform==='AXS'?' reg-btn-axs':''}" href="${v.url}" target="_blank">📋 Register now →</a>
+      </div>`:`<div style="padding:10px 13px;border-top:1px solid var(--border);font-size:12px;color:var(--t3);font-style:italic">Registration is closed</div>`}
+    </div>`;
+  }).join('');
+
+  // Countdown timers
+  regs.forEach(v=>{
+    const dl=new Date(v.deadline);
+    const el=document.getElementById('timer-'+v.id);if(!el)return;
+    const t=setInterval(()=>{
+      const ms=dl-new Date();
+      if(ms<=0){el.textContent='Closed';clearInterval(t);return;}
+      const h=Math.floor(ms/(1000*60*60)),m=Math.floor((ms%(1000*60*60))/(1000*60)),s=Math.floor((ms%(1000*60))/1000);
+      el.textContent=h>0?`${h}h ${m}m ${s}s`:`${m}m ${s}s`;
+    },1000);
+  });
 }
-async function cpPW(pw,uid){
-  try{await navigator.clipboard.writeText(pw);}catch(e){}
-  const btn=document.getElementById('cp-'+uid);
-  if(btn){btn.textContent='✓ Copied!';btn.classList.add('copied');setTimeout(()=>{btn.textContent='Copy';btn.classList.remove('copied');},2000);}
-}
+function setRegFilter(f,el){activeRegFilter=f;document.querySelectorAll('.reg-wrap .tslot').forEach(t=>t.classList.remove('on'));el.classList.add('on');renderRegPage();}
+
+// ===== HELPERS =====
+function fmtDT(iso){if(!iso)return'';try{const d=new Date(iso);return d.toLocaleDateString('en-US',{month:'numeric',day:'numeric'})+' '+d.toLocaleTimeString('en-US',{hour:'numeric',minute:'2-digit',hour12:true});}catch(e){return iso;}}
+function fmtDate(s){if(!s)return'';try{return new Date(s+'T12:00').toLocaleDateString('en-US',{weekday:'short',month:'short',day:'numeric'});}catch(e){return s;}}
+function revPW(uid,pw){revealed[uid]=!revealed[uid];const el=document.getElementById('pw-'+uid);if(el){el.textContent=revealed[uid]?pw:'••••••';el.className=revealed[uid]?'pw-shown':'pw-hidden';}}
+async function cpPW(pw,uid){try{await navigator.clipboard.writeText(pw);}catch(e){}const b=document.getElementById('cp-'+uid);if(b){b.textContent='✓';b.classList.add('copied');setTimeout(()=>{b.textContent='Copy';b.classList.remove('copied');},2000);}}
+function prefill(a,v,c){showV('submit');setTimeout(()=>{document.getElementById('sa').value=a;document.getElementById('sv').value=v;document.getElementById('sc').value=c;document.getElementById('spw').focus();},50);}
 
 async function submitCode(){
   const al=document.getElementById('sub-alert');
-  const artist=document.getElementById('sa').value.trim();
-  const venue=document.getElementById('sv').value.trim();
-  const pw=document.getElementById('spw').value.trim().toUpperCase();
-  const type=document.getElementById('stype').value;
-  if(!artist||!venue||!pw||!type){al.innerHTML='<div class="al al-err">Please fill in all required fields.</div>';return;}
-  const code={
-    artist,venue,venueCity:document.getElementById('sc').value.trim(),
-    platform:document.getElementById('spl').value,type,pw,
-    start:document.getElementById('sstart').value,
-    end:document.getElementById('send').value,
-    showDate:document.getElementById('sd').value,
-    verified:false,source:document.getElementById('ssrc').value.trim(),
-    url:'https://ticketmaster.com'
-  };
-  manualCodes.unshift(code);
-  await ss('pp-manual2',manualCodes);
-  updateStats();
-  al.innerHTML='<div class="al al-ok">Submitted! Thank you — admin will verify it shortly.</div>';
-  setTimeout(()=>{showView('schedule');},1800);
+  const a=document.getElementById('sa').value.trim(),v=document.getElementById('sv').value.trim(),pw=document.getElementById('spw').value.trim().toUpperCase(),t=document.getElementById('stype2').value;
+  if(!a||!v||!pw||!t){al.innerHTML='<div class="al al-err">Please fill in all required fields.</div>';return;}
+  const code={artist:a,venue:v,city:document.getElementById('sc').value.trim(),platform:document.getElementById('spl').value,type:t,pw,presaleStart:document.getElementById('sstart').value,presaleEnd:document.getElementById('send').value,showDate:document.getElementById('sd').value,verified:false,source:document.getElementById('ssrc').value.trim(),url:'https://ticketmaster.com'};
+  manualCodes.unshift(code);await ss('pp-mc5',manualCodes);
+  al.innerHTML='<div class="al al-ok">Submitted! Admin will verify shortly.</div>';
+  setTimeout(()=>showV('schedule'),1800);
 }
 
 function doLogin(){
-  const code=document.getElementById('code-input').value.trim().toUpperCase();
+  const code=document.getElementById('code-in').value.trim().toUpperCase();
   const al=document.getElementById('login-alert');
   if(!code){al.innerHTML='<div class="al al-err">Please enter your access code.</div>';return;}
-  if(code===ADMIN||codes.includes(code)){
-    user={code,role:code===ADMIN?'admin':'member'};
-    updateNav();showView('schedule');loadEvents();return;
-  }
-  al.innerHTML='<div class="al al-err">Invalid access code. <a href="#" onclick="showView(\'splash\')" style="color:var(--pink);font-weight:600">Get access →</a></div>';
+  if(code===ADMIN||codes.includes(code)){user={code,role:code===ADMIN?'admin':'member'};updateNav();showV('schedule');loadAll();return;}
+  al.innerHTML='<div class="al al-err">Invalid code. <a href="#" onclick="showV(\'splash\')" style="color:var(--pink);font-weight:600">Get access →</a></div>';
 }
-
-function logout(){user=null;updateNav();showView('splash');}
-
+function logout(){user=null;updateNav();showV('splash');}
 function updateNav(){
-  const n=document.getElementById('nav-links');
-  if(!user){
-    n.innerHTML='<button class="btn btn-sm" onclick="showView(\'login\')">Log in</button><button class="btn btn-pink btn-sm" onclick="showView(\'login\')">Join $4.99/mo</button>';
-    return;
-  }
-  n.innerHTML=`
-    <button class="btn btn-sm" onclick="showView('schedule')">Schedule</button>
-    <button class="btn btn-sm" onclick="showView('submit')">Submit code</button>
-    <button class="btn btn-sm" onclick="logout()">Log out</button>
-    ${user.role==='admin'?'<button class="btn btn-pink btn-sm">Admin</button>':''}`;
+  const tn=document.getElementById('topbar-nav');
+  const tr=document.getElementById('topbar-right');
+  if(!user){tn.style.display='none';tr.innerHTML='<button class="btn btn-sm" onclick="showV(\'login\')" style="background:transparent;color:#fff;border-color:rgba(255,255,255,.3)">Log in</button><button class="btn btn-pink btn-sm" onclick="showV(\'login\')">Join $4.99/mo</button>';return;}
+  tn.style.display='flex';
+  tr.innerHTML=`<span style="font-size:11px;color:rgba(255,255,255,.6)">${user.code}</span><button class="btn btn-sm" onclick="logout()" style="background:transparent;color:rgba(255,255,255,.7);border-color:rgba(255,255,255,.2)">Log out</button>${user.role==='admin'?'<button class="btn btn-pink btn-sm">Admin</button>':''}`;
 }
-
-function showView(v){
+function showV(v){
   document.querySelectorAll('.view').forEach(x=>x.classList.remove('active'));
   document.getElementById('view-'+v)?.classList.add('active');
-  document.querySelectorAll('.bn-item').forEach(x=>x.classList.remove('on'));
-  const bni=document.getElementById('bni-'+v);if(bni)bni.classList.add('on');
+  document.querySelectorAll('.tnav').forEach(t=>t.classList.remove('on'));
+  document.getElementById('tn-'+v)?.classList.add('on');
+  if(v==='register')renderRegPage();
   window.scrollTo(0,0);
 }
-
 init();
 </script>
 </body>
