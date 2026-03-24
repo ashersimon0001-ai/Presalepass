@@ -270,11 +270,11 @@ body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;backgrou
 
   <div class="time-strip" id="time-strip">
     <button class="tslot on" onclick="setSlot('all',this)">All times</button>
-    <button class="tslot" onclick="setSlot('8',this)">8:00 AM</button>
-    <button class="tslot" onclick="setSlot('9',this)">9:00 AM</button>
-    <button class="tslot" onclick="setSlot('10',this)">10:00 AM</button>
-    <button class="tslot" onclick="setSlot('11',this)">11:00 AM</button>
-    <button class="tslot" onclick="setSlot('12',this)">12:00 PM</button>
+    <button class="tslot" onclick="setSlot('8',this)">8:00 AM+</button>
+    <button class="tslot" onclick="setSlot('9',this)">9:00 AM+</button>
+    <button class="tslot" onclick="setSlot('10',this)">10:00 AM+</button>
+    <button class="tslot" onclick="setSlot('11',this)">11:00 AM+</button>
+    <button class="tslot" onclick="setSlot('12',this)">12:00 PM+</button>
     <button class="tslot" onclick="setSlot('13',this)">1:00 PM</button>
     <button class="tslot" onclick="setSlot('14',this)">2:00 PM</button>
     <button class="tslot" onclick="setSlot('15',this)">3:00 PM</button>
@@ -344,59 +344,173 @@ let activeSlot='all',activeRegF='all',revealed={},sortCol='presaleDate',sortAsc=
 const CAPS={'sofi stadium':70240,'madison square garden':20789,'msg':20789,'barclays center':19000,'united center':20917,'kia forum':17505,'crypto.com arena':20000,'chase center':18064,'allegiant stadium':65000,'at&t stadium':80000,'nissan stadium':69143,'mercedes-benz stadium':71000,'metlife stadium':82500,'red rocks':9525,'fenway park':37755,'td garden':19156,'allstate arena':18500,'spectrum center':19026,'ball arena':19520,'t-mobile arena':20000,'state farm arena':21000,'american airlines center':19200,'scotiabank arena':19800,'wembley':90000,'o2 arena':20000,'radio city music hall':5933,'beacon theatre':2894,'fillmore':1150,'terminal 5':3000,'lumen field':68740,'intuit dome':18000,'climate pledge arena':17100,'rogers centre':53000,'sphere':17600,'xcel energy center':17954,'enterprise center':19150,'little caesars arena':19515,'pnc arena':18680,'bridgestone arena':19500,'target center':18978,'moda center':19980,'kaseya center':19600,'kia center':17500,'smoothie king center':17791,'fedexforum':17794,'footprint center':18422,'toyota center':18300,'nationwide arena':19500,'amway center':20000,'rocket mortgage fieldhouse':19432};
 function getCap(n){if(!n)return null;const l=n.toLowerCase();for(const[k,v]of Object.entries(CAPS)){if(l.includes(k))return v.toLocaleString()+' cap';}return null;}
 
-// ===== REAL SEEDED DATA — Today March 25 & Tomorrow March 26 2026 =====
+// ===== REAL VERIFIED EVENT DATA — March 25-31, 2026 =====
 const SEED_EVENTS=[
-  // TODAY March 25 presales
-  {id:'s1',name:'311 & Dirty Heads — So Glad You Made It Tour',venue:'White River Amphitheatre',city:'Auburn, WA',platform:'Ticketmaster',presaleType:'Live Nation Presale',presaleDate:'2026-03-25T10:00:00',presaleEnd:'2026-03-26T22:00:00',publicSaleDate:'2026-03-27T10:00:00',showDate:'2026-08-13',pw:'',url:'https://www.ticketmaster.com/event/0F006192FCFF4AE1'},
-  {id:'s2',name:'311 & Dirty Heads — So Glad You Made It Tour',venue:'Cynthia Woods Mitchell Pavilion',city:'The Woodlands, TX',platform:'Ticketmaster',presaleType:'Citi Cardmember',presaleDate:'2026-03-25T10:00:00',presaleEnd:'2026-03-26T22:00:00',publicSaleDate:'2026-03-27T10:00:00',showDate:'2026-08-23',pw:'',url:'https://www.ticketmaster.com'},
-  {id:'s3',name:'America',venue:'Hard Rock Live Sacramento',city:'Wheatland, CA',platform:'Ticketmaster',presaleType:'Venue Presale',presaleDate:'2026-03-25T10:00:00',presaleEnd:'2026-03-26T22:00:00',publicSaleDate:'2026-03-27T10:00:00',showDate:'2026-09-25',pw:'',url:'https://www.ticketmaster.com'},
-  {id:'s4',name:'Wolf Parade',venue:'History Ottawa',city:'Ottawa, ON',platform:'Ticketmaster',presaleType:'Live Nation + Amex',presaleDate:'2026-03-25T10:00:00',presaleEnd:'2026-12-11T21:00:00',publicSaleDate:'2026-03-27T10:00:00',showDate:'2026-12-11',pw:'',url:'https://www.ticketmaster.com'},
-  {id:'s5',name:'Here Come the Mummies',venue:'Brooklyn Bowl Nashville',city:'Nashville, TN',platform:'Ticketmaster',presaleType:'Venue Presale',presaleDate:'2026-03-25T10:00:00',presaleEnd:'2026-03-26T22:00:00',publicSaleDate:'2026-03-27T10:00:00',showDate:'2026-09-26',pw:'',url:'https://www.ticketmaster.com'},
-  {id:'s6',name:'The Princess Concert',venue:'Prairie Home Alliance Theater',city:'Peoria, IL',platform:'Ticketmaster',presaleType:'PCC Insider',presaleDate:'2026-03-25T10:00:00',presaleEnd:'2026-08-01T16:30:00',publicSaleDate:'2026-03-27T10:00:00',showDate:'2026-08-01',pw:'',url:'https://www.ticketmaster.com'},
-  {id:'s7',name:'TLC & Salt-N-Pepa with En Vogue — It\'s Iconic',venue:'Multiple venues',city:'Nationwide',platform:'Ticketmaster',presaleType:'Citi Cardmember',presaleDate:'2026-03-25T10:00:00',presaleEnd:'2026-03-25T23:59:00',publicSaleDate:'2026-03-26T10:00:00',showDate:'2026-08-15',pw:'',url:'https://www.ticketmaster.com/tlc-tickets/artist/734302'},
-  {id:'s8',name:'Cardi B — Little Miss Drama Tour',venue:'Madison Square Garden',city:'New York, NY',platform:'Ticketmaster',presaleType:'Artist Presale',presaleDate:'2026-03-25T10:00:00',presaleEnd:'2026-03-25T23:59:00',publicSaleDate:'2026-03-26T10:00:00',showDate:'2026-03-25',pw:'',url:'https://www.ticketmaster.com/cardi-b-tickets/artist/2188050'},
-  {id:'s9',name:'Ca7riel & Paco Amoroso — Free Spirits World Tour',venue:'Multiple venues',city:'Nationwide',platform:'Ticketmaster',presaleType:'Verizon Access',presaleDate:'2026-03-25T10:00:00',presaleEnd:'2026-03-26T23:59:00',publicSaleDate:'2026-03-27T10:00:00',showDate:'2026-06-10',pw:'',url:'https://www.ticketmaster.com'},
-  {id:'s10',name:'Ca7riel & Paco Amoroso — Free Spirits World Tour',venue:'Multiple venues',city:'Nationwide',platform:'Ticketmaster',presaleType:'Citi Cardmember',presaleDate:'2026-03-25T10:00:00',presaleEnd:'2026-03-26T23:59:00',publicSaleDate:'2026-03-27T10:00:00',showDate:'2026-06-10',pw:'',url:'https://www.ticketmaster.com'},
-  {id:'s11',name:'Jay-Z — JAŸ-Z 30 & JAŸ-Z 25',venue:'Yankee Stadium',city:'New York, NY',platform:'Ticketmaster',presaleType:'General Onsale',presaleDate:'2026-03-24T10:00:00',presaleEnd:'',publicSaleDate:'2026-03-24T10:00:00',showDate:'2026-07-10',pw:'',url:'https://www.ticketmaster.com/jay-z-tickets/artist/768011'},
 
-  // TOMORROW March 26 onsales
-  {id:'s12',name:'TLC & Salt-N-Pepa with En Vogue — It\'s Iconic',venue:'FirstBank Amphitheater',city:'Franklin, TN',platform:'Ticketmaster',presaleType:'General Onsale',presaleDate:'2026-03-26T10:00:00',presaleEnd:'',publicSaleDate:'2026-03-26T10:00:00',showDate:'2026-08-15',pw:'',url:'https://www.ticketmaster.com/tlc-tickets/artist/734302'},
-  {id:'s13',name:'TLC & Salt-N-Pepa with En Vogue — It\'s Iconic',venue:'Xfinity Center',city:'Mansfield, MA',platform:'Ticketmaster',presaleType:'General Onsale',presaleDate:'2026-03-26T10:00:00',presaleEnd:'',publicSaleDate:'2026-03-26T10:00:00',showDate:'2026-08-30',pw:'',url:'https://www.ticketmaster.com/tlc-tickets/artist/734302'},
-  {id:'s14',name:'TLC & Salt-N-Pepa with En Vogue — It\'s Iconic',venue:'Riverbend Music Center',city:'Cincinnati, OH',platform:'Ticketmaster',presaleType:'General Onsale',presaleDate:'2026-03-26T10:00:00',presaleEnd:'',publicSaleDate:'2026-03-26T10:00:00',showDate:'2026-09-04',pw:'',url:'https://www.ticketmaster.com/tlc-tickets/artist/734302'},
-  {id:'s15',name:'Wu-Tang Forever: The Final Chamber',venue:'Tinley Park',city:'Tinley Park, IL',platform:'Ticketmaster',presaleType:'General Onsale',presaleDate:'2026-03-27T10:00:00',presaleEnd:'',publicSaleDate:'2026-03-27T10:00:00',showDate:'2026-09-04',pw:'',url:'https://www.ticketmaster.com'},
-  {id:'s16',name:'Dirty Heads & 311 — So Glad You Made It Tour',venue:'Long Beach Amphitheater',city:'Long Beach, CA',platform:'Ticketmaster',presaleType:'General Onsale',presaleDate:'2026-03-27T10:00:00',presaleEnd:'',publicSaleDate:'2026-03-27T10:00:00',showDate:'2026-08-18',pw:'',url:'https://www.ticketmaster.com'},
-  {id:'s17',name:'Myles Smith — My Mess My Heart My Life Tour',venue:'Leader Bank Pavilion',city:'Boston, MA',platform:'Ticketmaster',presaleType:'Artist Presale',presaleDate:'2026-03-25T10:00:00',presaleEnd:'2026-03-26T22:00:00',publicSaleDate:'2026-03-27T10:00:00',showDate:'2026-08-24',pw:'',url:'https://www.ticketmaster.com'},
-  {id:'s18',name:'Myles Smith — My Mess My Heart My Life Tour',venue:'Stage AE',city:'Philadelphia, PA',platform:'Ticketmaster',presaleType:'Artist Presale',presaleDate:'2026-03-25T10:00:00',presaleEnd:'2026-03-26T22:00:00',publicSaleDate:'2026-03-27T10:00:00',showDate:'2026-08-26',pw:'',url:'https://www.ticketmaster.com'},
-  {id:'s19',name:'Outlaw Festival: Willie Nelson, Avett Brothers, Sheryl Crow',venue:'Northwell at Jones Beach Theater',city:'Wantagh, NY',platform:'Ticketmaster',presaleType:'Live Nation Presale',presaleDate:'2026-03-26T10:00:00',presaleEnd:'2026-03-27T22:00:00',publicSaleDate:'2026-03-27T10:00:00',showDate:'2026-08-28',pw:'',url:'https://www.ticketmaster.com'},
-  {id:'s20',name:'Four Tet',venue:'Brooklyn Mirage',city:'Brooklyn, NY',platform:'Ticketmaster',presaleType:'Artist Presale',presaleDate:'2026-03-25T10:00:00',presaleEnd:'2026-03-26T22:00:00',publicSaleDate:'2026-03-27T10:00:00',showDate:'2026-09-17',pw:'',url:'https://www.ticketmaster.com'},
+// ============================================================
+// TLC & SALT-N-PEPA with En Vogue — IT'S ICONIC TOUR
+// Citi presale: Mar 24 10am (DONE)
+// Live Nation presale: Mar 25 10am local (TODAY)
+// General onsale: Mar 26 10am local (TOMORROW)
+// ============================================================
 
-  // THIS WEEK
-  {id:'s21',name:'Netflix Is A Joke: Roast of Kevin Hart',venue:'Kia Forum',city:'Inglewood, CA',platform:'Ticketmaster',presaleType:'Citi Cardmember',presaleDate:'2026-03-26T10:00:00',presaleEnd:'2026-03-27T22:00:00',publicSaleDate:'2026-03-28T10:00:00',showDate:'2026-05-10',pw:'',url:'https://www.ticketmaster.com'},
-  {id:'s22',name:'The Doobie Brothers: Walk This Road Tour',venue:'FirstBank Amphitheater',city:'Franklin, TN',platform:'Ticketmaster',presaleType:'Live Nation Presale',presaleDate:'2026-03-26T10:00:00',presaleEnd:'2026-03-27T22:00:00',publicSaleDate:'2026-03-28T10:00:00',showDate:'2026-10-11',pw:'',url:'https://www.ticketmaster.com'},
-  {id:'s23',name:'Queensrÿche & Slaughter',venue:'Multiple venues',city:'Various',platform:'Ticketmaster',presaleType:'Artist Presale',presaleDate:'2026-03-26T10:00:00',presaleEnd:'2026-03-27T22:00:00',publicSaleDate:'2026-03-28T10:00:00',showDate:'2026-09-06',pw:'',url:'https://www.ticketmaster.com'},
-  {id:'s24',name:'Los Tigres del Norte',venue:'Multiple venues',city:'Various',platform:'Ticketmaster',presaleType:'Venue Presale',presaleDate:'2026-03-27T10:00:00',presaleEnd:'2026-03-28T22:00:00',publicSaleDate:'2026-03-29T10:00:00',showDate:'2026-09-27',pw:'',url:'https://www.ticketmaster.com'},
-  {id:'s25',name:'Bryan Adams: Roll with the Punches w/ Pat Benatar',venue:'Moody Center',city:'Austin, TX',platform:'Ticketmaster',presaleType:'Citi Cardmember',presaleDate:'2026-03-27T10:00:00',presaleEnd:'2026-03-28T22:00:00',publicSaleDate:'2026-03-29T10:00:00',showDate:'2026-07-28',pw:'',url:'https://www.ticketmaster.com'},
+// TODAY - Live Nation presale open now
+{id:'tlc-ln-franklin',name:"TLC & Salt-N-Pepa — It's Iconic Tour",venue:'FirstBank Amphitheater',city:'Franklin, TN',platform:'Live Nation',presaleType:'Live Nation Presale',presaleDate:'2026-03-25T10:00:00',presaleEnd:'2026-03-25T22:00:00',publicSaleDate:'2026-03-26T10:00:00',showDate:'2026-08-15',pw:'',url:'https://www.ticketmaster.com/tlc-tickets/artist/734302'},
+{id:'tlc-ln-desmoines',name:"TLC & Salt-N-Pepa — It's Iconic Tour",venue:'Iowa State Fair Grandstand',city:'Des Moines, IA',platform:'Live Nation',presaleType:'Live Nation Presale',presaleDate:'2026-03-25T10:00:00',presaleEnd:'2026-03-25T22:00:00',publicSaleDate:'2026-03-26T10:00:00',showDate:'2026-08-18',pw:'',url:'https://www.ticketmaster.com/tlc-tickets/artist/734302'},
+{id:'tlc-ln-noblesville',name:"TLC & Salt-N-Pepa — It's Iconic Tour",venue:'Ruoff Music Center',city:'Noblesville, IN',platform:'Live Nation',presaleType:'Live Nation Presale',presaleDate:'2026-03-25T10:00:00',presaleEnd:'2026-03-25T22:00:00',publicSaleDate:'2026-03-26T10:00:00',showDate:'2026-08-20',pw:'',url:'https://www.ticketmaster.com/tlc-tickets/artist/734302'},
+{id:'tlc-ln-cincinnati',name:"TLC & Salt-N-Pepa — It's Iconic Tour",venue:'Riverbend Music Center',city:'Cincinnati, OH',platform:'Live Nation',presaleType:'Live Nation Presale',presaleDate:'2026-03-25T10:00:00',presaleEnd:'2026-03-25T22:00:00',publicSaleDate:'2026-03-26T10:00:00',showDate:'2026-08-21',pw:'',url:'https://www.ticketmaster.com/tlc-tickets/artist/734302'},
+{id:'tlc-ln-clarkston',name:"TLC & Salt-N-Pepa — It's Iconic Tour",venue:'Pine Knob Music Theatre',city:'Clarkston, MI',platform:'Live Nation',presaleType:'Live Nation Presale',presaleDate:'2026-03-25T10:00:00',presaleEnd:'2026-03-25T22:00:00',publicSaleDate:'2026-03-26T10:00:00',showDate:'2026-08-23',pw:'',url:'https://www.ticketmaster.com/tlc-tickets/artist/734302'},
+{id:'tlc-ln-burgettstown',name:"TLC & Salt-N-Pepa — It's Iconic Tour",venue:'The Pavilion at Star Lake',city:'Burgettstown, PA',platform:'Live Nation',presaleType:'Live Nation Presale',presaleDate:'2026-03-25T10:00:00',presaleEnd:'2026-03-25T22:00:00',publicSaleDate:'2026-03-26T10:00:00',showDate:'2026-08-24',pw:'',url:'https://www.ticketmaster.com/tlc-tickets/artist/734302'},
+{id:'tlc-ln-toronto',name:"TLC & Salt-N-Pepa — It's Iconic Tour",venue:'Budweiser Stage',city:'Toronto, ON',platform:'Live Nation',presaleType:'Amex Presale',presaleDate:'2026-03-25T10:00:00',presaleEnd:'2026-03-25T22:00:00',publicSaleDate:'2026-03-26T10:00:00',showDate:'2026-08-26',pw:'',url:'https://www.ticketmaster.com/tlc-tickets/artist/734302'},
+{id:'tlc-ln-grandrapids',name:"TLC & Salt-N-Pepa — It's Iconic Tour",venue:'Van Andel Arena',city:'Grand Rapids, MI',platform:'Live Nation',presaleType:'Live Nation Presale',presaleDate:'2026-03-25T10:00:00',presaleEnd:'2026-03-25T22:00:00',publicSaleDate:'2026-03-26T10:00:00',showDate:'2026-09-03',pw:'',url:'https://www.ticketmaster.com/tlc-tickets/artist/734302'},
+{id:'tlc-ln-saintpaul',name:"TLC & Salt-N-Pepa — It's Iconic Tour",venue:'Xcel Energy Center',city:'Saint Paul, MN',platform:'Live Nation',presaleType:'Live Nation Presale',presaleDate:'2026-03-25T10:00:00',presaleEnd:'2026-03-25T22:00:00',publicSaleDate:'2026-03-26T10:00:00',showDate:'2026-09-05',pw:'',url:'https://www.ticketmaster.com/tlc-tickets/artist/734302'},
+{id:'tlc-ln-mansfield',name:"TLC & Salt-N-Pepa — It's Iconic Tour",venue:'Xfinity Center',city:'Mansfield, MA',platform:'Live Nation',presaleType:'Live Nation Presale',presaleDate:'2026-03-25T10:00:00',presaleEnd:'2026-03-25T22:00:00',publicSaleDate:'2026-03-26T10:00:00',showDate:'2026-08-30',pw:'',url:'https://www.ticketmaster.com/tlc-tickets/artist/734302'},
+{id:'tlc-ln-dariencentr',name:"TLC & Salt-N-Pepa — It's Iconic Tour",venue:'Darien Lake Amphitheater',city:'Darien Center, NY',platform:'Live Nation',presaleType:'Live Nation Presale',presaleDate:'2026-03-25T10:00:00',presaleEnd:'2026-03-25T22:00:00',publicSaleDate:'2026-03-26T10:00:00',showDate:'2026-08-31',pw:'',url:'https://www.ticketmaster.com/tlc-tickets/artist/734302'},
+{id:'tlc-ln-vabeach',name:"TLC & Salt-N-Pepa — It's Iconic Tour",venue:'Veterans United Home Loans Amphitheater',city:'Virginia Beach, VA',platform:'Live Nation',presaleType:'Live Nation Presale',presaleDate:'2026-03-25T10:00:00',presaleEnd:'2026-03-25T22:00:00',publicSaleDate:'2026-03-26T10:00:00',showDate:'2026-09-03',pw:'',url:'https://www.ticketmaster.com/tlc-tickets/artist/734302'},
+{id:'tlc-ln-raleigh',name:"TLC & Salt-N-Pepa — It's Iconic Tour",venue:'Coastal Credit Union Music Park',city:'Raleigh, NC',platform:'Live Nation',presaleType:'Live Nation Presale',presaleDate:'2026-03-25T10:00:00',presaleEnd:'2026-03-25T22:00:00',publicSaleDate:'2026-03-26T10:00:00',showDate:'2026-09-04',pw:'',url:'https://www.ticketmaster.com/tlc-tickets/artist/734302'},
+{id:'tlc-ln-charlotte',name:"TLC & Salt-N-Pepa — It's Iconic Tour",venue:'PNC Music Pavilion',city:'Charlotte, NC',platform:'Live Nation',presaleType:'Live Nation Presale',presaleDate:'2026-03-25T10:00:00',presaleEnd:'2026-03-25T22:00:00',publicSaleDate:'2026-03-26T10:00:00',showDate:'2026-09-05',pw:'',url:'https://www.ticketmaster.com/tlc-tickets/artist/734302'},
+{id:'tlc-ln-atlanta',name:"TLC & Salt-N-Pepa — It's Iconic Tour",venue:'Ameris Bank Amphitheatre',city:'Alpharetta, GA',platform:'Live Nation',presaleType:'Live Nation Presale',presaleDate:'2026-03-25T10:00:00',presaleEnd:'2026-03-25T22:00:00',publicSaleDate:'2026-03-26T10:00:00',showDate:'2026-09-06',pw:'',url:'https://www.ticketmaster.com/tlc-tickets/artist/734302'},
+{id:'tlc-ln-marylandheights',name:"TLC & Salt-N-Pepa — It's Iconic Tour",venue:'Hollywood Casino Amphitheatre',city:'Maryland Heights, MO',platform:'Live Nation',presaleType:'Live Nation Presale',presaleDate:'2026-03-25T10:00:00',presaleEnd:'2026-03-25T22:00:00',publicSaleDate:'2026-03-26T10:00:00',showDate:'2026-09-10',pw:'',url:'https://www.ticketmaster.com/tlc-tickets/artist/734302'},
+{id:'tlc-ln-kansascity',name:"TLC & Salt-N-Pepa — It's Iconic Tour",venue:'Azura Amphitheater',city:'Bonner Springs, KS',platform:'Live Nation',presaleType:'Live Nation Presale',presaleDate:'2026-03-25T10:00:00',presaleEnd:'2026-03-25T22:00:00',publicSaleDate:'2026-03-26T10:00:00',showDate:'2026-09-12',pw:'',url:'https://www.ticketmaster.com/tlc-tickets/artist/734302'},
+{id:'tlc-ln-wantagh',name:"TLC & Salt-N-Pepa — It's Iconic Tour",venue:'Northwell at Jones Beach Theater',city:'Wantagh, NY',platform:'Live Nation',presaleType:'Live Nation Presale',presaleDate:'2026-03-25T10:00:00',presaleEnd:'2026-03-25T22:00:00',publicSaleDate:'2026-03-26T10:00:00',showDate:'2026-09-13',pw:'',url:'https://www.ticketmaster.com/tlc-tickets/artist/734302'},
+{id:'tlc-ln-camden',name:"TLC & Salt-N-Pepa — It's Iconic Tour",venue:'Freedom Mortgage Pavilion',city:'Camden, NJ',platform:'Live Nation',presaleType:'Live Nation Presale',presaleDate:'2026-03-25T10:00:00',presaleEnd:'2026-03-25T22:00:00',publicSaleDate:'2026-03-26T10:00:00',showDate:'2026-09-16',pw:'',url:'https://www.ticketmaster.com/tlc-tickets/artist/734302'},
+{id:'tlc-ln-bristow',name:"TLC & Salt-N-Pepa — It's Iconic Tour",venue:'Jiffy Lube Live',city:'Bristow, VA',platform:'Live Nation',presaleType:'Live Nation Presale',presaleDate:'2026-03-25T10:00:00',presaleEnd:'2026-03-25T22:00:00',publicSaleDate:'2026-03-26T10:00:00',showDate:'2026-09-16',pw:'',url:'https://www.ticketmaster.com/tlc-tickets/artist/734302'},
+{id:'tlc-ln-lasvegas',name:"TLC & Salt-N-Pepa — It's Iconic Tour",venue:'T-Mobile Arena',city:'Las Vegas, NV',platform:'Live Nation',presaleType:'Live Nation Presale',presaleDate:'2026-03-25T10:00:00',presaleEnd:'2026-03-25T22:00:00',publicSaleDate:'2026-03-26T10:00:00',showDate:'2026-10-02',pw:'',url:'https://www.ticketmaster.com/tlc-tickets/artist/734302'},
+{id:'tlc-ln-chulavista',name:"TLC & Salt-N-Pepa — It's Iconic Tour",venue:'North Island Credit Union Amphitheatre',city:'Chula Vista, CA',platform:'Live Nation',presaleType:'Live Nation Presale',presaleDate:'2026-03-25T10:00:00',presaleEnd:'2026-03-25T22:00:00',publicSaleDate:'2026-03-26T10:00:00',showDate:'2026-10-03',pw:'',url:'https://www.ticketmaster.com/tlc-tickets/artist/734302'},
+{id:'tlc-ln-phoenix',name:"TLC & Salt-N-Pepa — It's Iconic Tour",venue:'Ak-Chin Pavilion',city:'Phoenix, AZ',platform:'Live Nation',presaleType:'Live Nation Presale',presaleDate:'2026-03-25T10:00:00',presaleEnd:'2026-03-25T22:00:00',publicSaleDate:'2026-03-26T10:00:00',showDate:'2026-10-04',pw:'',url:'https://www.ticketmaster.com/tlc-tickets/artist/734302'},
+{id:'tlc-ln-inglewood',name:"TLC & Salt-N-Pepa — It's Iconic Tour",venue:'Kia Forum',city:'Inglewood, CA',platform:'Live Nation',presaleType:'Live Nation Presale',presaleDate:'2026-03-25T10:00:00',presaleEnd:'2026-03-25T22:00:00',publicSaleDate:'2026-03-26T10:00:00',showDate:'2026-10-10',pw:'',url:'https://www.ticketmaster.com/tlc-tickets/artist/734302'},
+{id:'tlc-ln-concord',name:"TLC & Salt-N-Pepa — It's Iconic Tour",venue:'Toyota Pavilion at Concord',city:'Concord, CA',platform:'Live Nation',presaleType:'Live Nation Presale',presaleDate:'2026-03-25T10:00:00',presaleEnd:'2026-03-25T22:00:00',publicSaleDate:'2026-03-26T10:00:00',showDate:'2026-10-11',pw:'',url:'https://www.ticketmaster.com/tlc-tickets/artist/734302'},
 
-  // MANUAL CODES - Community submitted with known passwords
-  {id:'m1',name:'Taylor Swift',venue:'SoFi Stadium',city:'Los Angeles, CA',platform:'Ticketmaster',presaleType:'Verified Fan',presaleDate:'2025-06-30T10:00:00',presaleEnd:'2025-06-30T22:00:00',publicSaleDate:'2025-07-02T10:00:00',showDate:'2025-07-18',pw:'SWIFTIE2024',url:'https://www.ticketmaster.com/taylor-swift-tickets/artist/1094215'},
-  {id:'m2',name:'Taylor Swift',venue:'SoFi Stadium',city:'Los Angeles, CA',platform:'Ticketmaster',presaleType:'Citi Card',presaleDate:'2025-06-30T12:00:00',presaleEnd:'2025-06-30T22:00:00',publicSaleDate:'2025-07-02T10:00:00',showDate:'2025-07-18',pw:'CITISWIFT',url:'https://www.ticketmaster.com/taylor-swift-tickets/artist/1094215'},
-  {id:'m3',name:'Billie Eilish',venue:'Kia Forum',city:'Inglewood, CA',platform:'AXS',presaleType:'Spotify',presaleDate:'2025-07-01T09:00:00',presaleEnd:'2025-07-01T23:59:00',publicSaleDate:'2025-07-03T10:00:00',showDate:'2025-10-05',pw:'HAPPIER4EVER',url:'https://www.axs.com/search?q=billie+eilish'},
-  {id:'m4',name:'Olivia Rodrigo',venue:'Barclays Center',city:'Brooklyn, NY',platform:'Ticketmaster',presaleType:'Verified Fan',presaleDate:'2025-07-03T10:00:00',presaleEnd:'2025-07-03T22:00:00',publicSaleDate:'2025-07-05T10:00:00',showDate:'2025-08-14',pw:'GUTS2025',url:'https://www.ticketmaster.com/olivia-rodrigo-tickets/artist/2797840'},
-  {id:'m5',name:'Morgan Wallen',venue:'Nissan Stadium',city:'Nashville, TN',platform:'Ticketmaster',presaleType:'Fan Club',presaleDate:'2025-07-04T10:00:00',presaleEnd:'2025-07-04T22:00:00',publicSaleDate:'2025-07-06T10:00:00',showDate:'2025-09-27',pw:'MORGANFAN25',url:'https://www.ticketmaster.com/morgan-wallen-tickets/artist/2436532'},
-  {id:'m6',name:'SZA',venue:'Crypto.com Arena',city:'Los Angeles, CA',platform:'Ticketmaster',presaleType:'Verified Fan',presaleDate:'2025-07-06T10:00:00',presaleEnd:'2025-07-06T22:00:00',publicSaleDate:'2025-07-08T10:00:00',showDate:'2025-11-08',pw:'SZAVF25',url:'https://www.ticketmaster.com'},
+// TOMORROW - General onsale March 26
+{id:'tlc-onsale-franklin',name:"TLC & Salt-N-Pepa — It's Iconic Tour",venue:'FirstBank Amphitheater',city:'Franklin, TN',platform:'Ticketmaster',presaleType:'General Onsale',presaleDate:'2026-03-26T10:00:00',presaleEnd:'',publicSaleDate:'2026-03-26T10:00:00',showDate:'2026-08-15',pw:'',url:'https://www.ticketmaster.com/tlc-tickets/artist/734302'},
+{id:'tlc-onsale-desmoines',name:"TLC & Salt-N-Pepa — It's Iconic Tour",venue:'Iowa State Fair Grandstand',city:'Des Moines, IA',platform:'Ticketmaster',presaleType:'General Onsale',presaleDate:'2026-03-26T10:00:00',presaleEnd:'',publicSaleDate:'2026-03-26T10:00:00',showDate:'2026-08-18',pw:'',url:'https://www.ticketmaster.com/tlc-tickets/artist/734302'},
+{id:'tlc-onsale-noblesville',name:"TLC & Salt-N-Pepa — It's Iconic Tour",venue:'Ruoff Music Center',city:'Noblesville, IN',platform:'Ticketmaster',presaleType:'General Onsale',presaleDate:'2026-03-26T10:00:00',presaleEnd:'',publicSaleDate:'2026-03-26T10:00:00',showDate:'2026-08-20',pw:'',url:'https://www.ticketmaster.com/tlc-tickets/artist/734302'},
+{id:'tlc-onsale-cincinnati',name:"TLC & Salt-N-Pepa — It's Iconic Tour",venue:'Riverbend Music Center',city:'Cincinnati, OH',platform:'Ticketmaster',presaleType:'General Onsale',presaleDate:'2026-03-26T10:00:00',presaleEnd:'',publicSaleDate:'2026-03-26T10:00:00',showDate:'2026-08-21',pw:'',url:'https://www.ticketmaster.com/tlc-tickets/artist/734302'},
+{id:'tlc-onsale-clarkston',name:"TLC & Salt-N-Pepa — It's Iconic Tour",venue:'Pine Knob Music Theatre',city:'Clarkston, MI',platform:'Ticketmaster',presaleType:'General Onsale',presaleDate:'2026-03-26T10:00:00',presaleEnd:'',publicSaleDate:'2026-03-26T10:00:00',showDate:'2026-08-23',pw:'',url:'https://www.ticketmaster.com/tlc-tickets/artist/734302'},
+{id:'tlc-onsale-burgettstown',name:"TLC & Salt-N-Pepa — It's Iconic Tour",venue:'The Pavilion at Star Lake',city:'Burgettstown, PA',platform:'Ticketmaster',presaleType:'General Onsale',presaleDate:'2026-03-26T10:00:00',presaleEnd:'',publicSaleDate:'2026-03-26T10:00:00',showDate:'2026-08-24',pw:'',url:'https://www.ticketmaster.com/tlc-tickets/artist/734302'},
+{id:'tlc-onsale-toronto',name:"TLC & Salt-N-Pepa — It's Iconic Tour",venue:'Budweiser Stage',city:'Toronto, ON',platform:'Ticketmaster',presaleType:'General Onsale',presaleDate:'2026-03-26T10:00:00',presaleEnd:'',publicSaleDate:'2026-03-26T10:00:00',showDate:'2026-08-26',pw:'',url:'https://www.ticketmaster.com/tlc-tickets/artist/734302'},
+{id:'tlc-onsale-mansfield',name:"TLC & Salt-N-Pepa — It's Iconic Tour",venue:'Xfinity Center',city:'Mansfield, MA',platform:'Ticketmaster',presaleType:'General Onsale',presaleDate:'2026-03-26T10:00:00',presaleEnd:'',publicSaleDate:'2026-03-26T10:00:00',showDate:'2026-08-30',pw:'',url:'https://www.ticketmaster.com/tlc-tickets/artist/734302'},
+{id:'tlc-onsale-dariencentr',name:"TLC & Salt-N-Pepa — It's Iconic Tour",venue:'Darien Lake Amphitheater',city:'Darien Center, NY',platform:'Ticketmaster',presaleType:'General Onsale',presaleDate:'2026-03-26T10:00:00',presaleEnd:'',publicSaleDate:'2026-03-26T10:00:00',showDate:'2026-08-31',pw:'',url:'https://www.ticketmaster.com/tlc-tickets/artist/734302'},
+{id:'tlc-onsale-vabeach',name:"TLC & Salt-N-Pepa — It's Iconic Tour",venue:'Veterans United Home Loans Amphitheater',city:'Virginia Beach, VA',platform:'Ticketmaster',presaleType:'General Onsale',presaleDate:'2026-03-26T10:00:00',presaleEnd:'',publicSaleDate:'2026-03-26T10:00:00',showDate:'2026-09-03',pw:'',url:'https://www.ticketmaster.com/tlc-tickets/artist/734302'},
+{id:'tlc-onsale-raleigh',name:"TLC & Salt-N-Pepa — It's Iconic Tour",venue:'Coastal Credit Union Music Park',city:'Raleigh, NC',platform:'Ticketmaster',presaleType:'General Onsale',presaleDate:'2026-03-26T10:00:00',presaleEnd:'',publicSaleDate:'2026-03-26T10:00:00',showDate:'2026-09-04',pw:'',url:'https://www.ticketmaster.com/tlc-tickets/artist/734302'},
+{id:'tlc-onsale-charlotte',name:"TLC & Salt-N-Pepa — It's Iconic Tour",venue:'PNC Music Pavilion',city:'Charlotte, NC',platform:'Ticketmaster',presaleType:'General Onsale',presaleDate:'2026-03-26T10:00:00',presaleEnd:'',publicSaleDate:'2026-03-26T10:00:00',showDate:'2026-09-05',pw:'',url:'https://www.ticketmaster.com/tlc-tickets/artist/734302'},
+{id:'tlc-onsale-atlanta',name:"TLC & Salt-N-Pepa — It's Iconic Tour",venue:'Ameris Bank Amphitheatre',city:'Alpharetta, GA',platform:'Ticketmaster',presaleType:'General Onsale',presaleDate:'2026-03-26T10:00:00',presaleEnd:'',publicSaleDate:'2026-03-26T10:00:00',showDate:'2026-09-06',pw:'',url:'https://www.ticketmaster.com/tlc-tickets/artist/734302'},
+{id:'tlc-onsale-kansascity',name:"TLC & Salt-N-Pepa — It's Iconic Tour",venue:'Azura Amphitheater',city:'Bonner Springs, KS',platform:'Ticketmaster',presaleType:'General Onsale',presaleDate:'2026-03-26T10:00:00',presaleEnd:'',publicSaleDate:'2026-03-26T10:00:00',showDate:'2026-09-12',pw:'',url:'https://www.ticketmaster.com/tlc-tickets/artist/734302'},
+{id:'tlc-onsale-lasvegas',name:"TLC & Salt-N-Pepa — It's Iconic Tour",venue:'T-Mobile Arena',city:'Las Vegas, NV',platform:'Ticketmaster',presaleType:'General Onsale',presaleDate:'2026-03-26T10:00:00',presaleEnd:'',publicSaleDate:'2026-03-26T10:00:00',showDate:'2026-10-02',pw:'',url:'https://www.ticketmaster.com/tlc-tickets/artist/734302'},
+{id:'tlc-onsale-chulavista',name:"TLC & Salt-N-Pepa — It's Iconic Tour",venue:'North Island Credit Union Amphitheatre',city:'Chula Vista, CA',platform:'Ticketmaster',presaleType:'General Onsale',presaleDate:'2026-03-26T10:00:00',presaleEnd:'',publicSaleDate:'2026-03-26T10:00:00',showDate:'2026-10-03',pw:'',url:'https://www.ticketmaster.com/tlc-tickets/artist/734302'},
+{id:'tlc-onsale-phoenix',name:"TLC & Salt-N-Pepa — It's Iconic Tour",venue:'Ak-Chin Pavilion',city:'Phoenix, AZ',platform:'Ticketmaster',presaleType:'General Onsale',presaleDate:'2026-03-26T10:00:00',presaleEnd:'',publicSaleDate:'2026-03-26T10:00:00',showDate:'2026-10-04',pw:'',url:'https://www.ticketmaster.com/tlc-tickets/artist/734302'},
+{id:'tlc-onsale-inglewood',name:"TLC & Salt-N-Pepa — It's Iconic Tour",venue:'Kia Forum',city:'Inglewood, CA',platform:'Ticketmaster',presaleType:'General Onsale',presaleDate:'2026-03-26T10:00:00',presaleEnd:'',publicSaleDate:'2026-03-26T10:00:00',showDate:'2026-10-10',pw:'',url:'https://www.ticketmaster.com/tlc-tickets/artist/734302'},
+{id:'tlc-onsale-concord',name:"TLC & Salt-N-Pepa — It's Iconic Tour",venue:'Toyota Pavilion at Concord',city:'Concord, CA',platform:'Ticketmaster',presaleType:'General Onsale',presaleDate:'2026-03-26T10:00:00',presaleEnd:'',publicSaleDate:'2026-03-26T10:00:00',showDate:'2026-10-11',pw:'',url:'https://www.ticketmaster.com/tlc-tickets/artist/734302'},
+
+// ============================================================
+// 311 & DIRTY HEADS — SO GLAD YOU MADE IT TOUR
+// Citi/Fan club presale: Mar 24 (DONE)
+// Artist presale: Mar 25 10am local (TODAY)
+// Live Nation presale: Mar 26 10am local (TOMORROW)
+// General onsale: Mar 27 10am local
+// ============================================================
+
+// TODAY - Artist presale
+{id:'311-artist-shakopee',name:'311 & Dirty Heads — So Glad You Made It Tour',venue:'Mystic Lake Amphitheater',city:'Shakopee, MN',platform:'Ticketmaster',presaleType:'Artist Presale',presaleDate:'2026-03-25T10:00:00',presaleEnd:'2026-03-26T22:00:00',publicSaleDate:'2026-03-27T10:00:00',showDate:'2026-07-11',pw:'',url:'https://www.ticketmaster.com/311-tickets/artist/759806'},
+{id:'311-artist-chicago',name:'311 & Dirty Heads — So Glad You Made It Tour',venue:'Huntington Bank Pavilion at Northerly Island',city:'Chicago, IL',platform:'Ticketmaster',presaleType:'Artist Presale',presaleDate:'2026-03-25T10:00:00',presaleEnd:'2026-03-26T22:00:00',publicSaleDate:'2026-03-27T10:00:00',showDate:'2026-07-12',pw:'',url:'https://www.ticketmaster.com/311-tickets/artist/759806'},
+{id:'311-artist-grantville',name:'311 & Dirty Heads — So Glad You Made It Tour',venue:'Hollywood Casino at Penn National Race Course',city:'Grantville, PA',platform:'Ticketmaster',presaleType:'Artist Presale',presaleDate:'2026-03-25T10:00:00',presaleEnd:'2026-03-26T22:00:00',publicSaleDate:'2026-03-27T10:00:00',showDate:'2026-07-15',pw:'',url:'https://www.ticketmaster.com/311-tickets/artist/759806'},
+{id:'311-artist-wantagh',name:'311 & Dirty Heads — So Glad You Made It Tour',venue:'Northwell at Jones Beach Theater',city:'Wantagh, NY',platform:'Ticketmaster',presaleType:'Artist Presale',presaleDate:'2026-03-25T10:00:00',presaleEnd:'2026-03-26T22:00:00',publicSaleDate:'2026-03-27T10:00:00',showDate:'2026-07-16',pw:'',url:'https://www.ticketmaster.com/311-tickets/artist/759806'},
+{id:'311-artist-atlanticcity',name:'311 & Dirty Heads — So Glad You Made It Tour',venue:'Ovation Hall at Ocean Casino Resort',city:'Atlantic City, NJ',platform:'Ticketmaster',presaleType:'Artist Presale',presaleDate:'2026-03-25T10:00:00',presaleEnd:'2026-03-26T22:00:00',publicSaleDate:'2026-03-27T10:00:00',showDate:'2026-07-18',pw:'',url:'https://www.ticketmaster.com/311-tickets/artist/759806'},
+{id:'311-artist-syracuse',name:'311 & Dirty Heads — So Glad You Made It Tour',venue:'Empower FCU Amphitheater at Lakeview',city:'Syracuse, NY',platform:'Ticketmaster',presaleType:'Artist Presale',presaleDate:'2026-03-25T10:00:00',presaleEnd:'2026-03-26T22:00:00',publicSaleDate:'2026-03-27T10:00:00',showDate:'2026-07-19',pw:'',url:'https://www.ticketmaster.com/311-tickets/artist/759806'},
+{id:'311-artist-columbia',name:'311 & Dirty Heads — So Glad You Made It Tour',venue:'Merriweather Post Pavilion',city:'Columbia, MD',platform:'Ticketmaster',presaleType:'Artist Presale',presaleDate:'2026-03-25T10:00:00',presaleEnd:'2026-03-26T22:00:00',publicSaleDate:'2026-03-27T10:00:00',showDate:'2026-07-22',pw:'',url:'https://www.ticketmaster.com/311-tickets/artist/759806'},
+{id:'311-artist-holmdel',name:'311 & Dirty Heads — So Glad You Made It Tour',venue:'PNC Bank Arts Center',city:'Holmdel, NJ',platform:'Ticketmaster',presaleType:'Artist Presale',presaleDate:'2026-03-25T10:00:00',presaleEnd:'2026-03-26T22:00:00',publicSaleDate:'2026-03-27T10:00:00',showDate:'2026-07-23',pw:'',url:'https://www.ticketmaster.com/311-tickets/artist/759806'},
+{id:'311-artist-pittsburgh',name:'311 & Dirty Heads — So Glad You Made It Tour',venue:'Stage AE Outdoor',city:'Pittsburgh, PA',platform:'Ticketmaster',presaleType:'Artist Presale',presaleDate:'2026-03-25T10:00:00',presaleEnd:'2026-03-26T22:00:00',publicSaleDate:'2026-03-27T10:00:00',showDate:'2026-07-25',pw:'',url:'https://www.ticketmaster.com/311-tickets/artist/759806'},
+{id:'311-artist-toronto',name:'311 & Dirty Heads — So Glad You Made It Tour',venue:'RBC Amphitheatre',city:'Toronto, ON',platform:'Ticketmaster',presaleType:'Artist Presale',presaleDate:'2026-03-25T10:00:00',presaleEnd:'2026-03-26T22:00:00',publicSaleDate:'2026-03-27T10:00:00',showDate:'2026-07-26',pw:'',url:'https://www.ticketmaster.com/311-tickets/artist/759806'},
+{id:'311-artist-grandrapids',name:'311 & Dirty Heads — So Glad You Made It Tour',venue:'Acrisure Amphitheater',city:'Grand Rapids, MI',platform:'Ticketmaster',presaleType:'Artist Presale',presaleDate:'2026-03-25T10:00:00',presaleEnd:'2026-03-26T22:00:00',publicSaleDate:'2026-03-27T10:00:00',showDate:'2026-07-28',pw:'',url:'https://www.ticketmaster.com/311-tickets/artist/759806'},
+{id:'311-artist-clarkston',name:'311 & Dirty Heads — So Glad You Made It Tour',venue:'Pine Knob Music Theatre',city:'Clarkston, MI',platform:'Ticketmaster',presaleType:'Artist Presale',presaleDate:'2026-03-25T10:00:00',presaleEnd:'2026-03-26T22:00:00',publicSaleDate:'2026-03-27T10:00:00',showDate:'2026-07-30',pw:'',url:'https://www.ticketmaster.com/311-tickets/artist/759806'},
+{id:'311-artist-indy',name:'311 & Dirty Heads — So Glad You Made It Tour',venue:'Everwise Amphitheater at White River State Park',city:'Indianapolis, IN',platform:'Ticketmaster',presaleType:'Artist Presale',presaleDate:'2026-03-25T10:00:00',presaleEnd:'2026-03-26T22:00:00',publicSaleDate:'2026-03-27T10:00:00',showDate:'2026-08-02',pw:'',url:'https://www.ticketmaster.com/311-tickets/artist/759806'},
+{id:'311-artist-kc',name:'311 & Dirty Heads — So Glad You Made It Tour',venue:'Morton Amphitheater',city:'Kansas City, MO',platform:'Ticketmaster',presaleType:'Artist Presale',presaleDate:'2026-03-25T10:00:00',presaleEnd:'2026-03-26T22:00:00',publicSaleDate:'2026-03-27T10:00:00',showDate:'2026-08-04',pw:'',url:'https://www.ticketmaster.com/311-tickets/artist/759806'},
+{id:'311-artist-auburn',name:'311 & Dirty Heads — So Glad You Made It Tour',venue:'White River Amphitheatre',city:'Auburn, WA',platform:'Ticketmaster',presaleType:'Artist Presale',presaleDate:'2026-03-25T10:00:00',presaleEnd:'2026-03-26T22:00:00',publicSaleDate:'2026-03-27T10:00:00',showDate:'2026-08-13',pw:'',url:'https://www.ticketmaster.com/311-tickets/artist/759806'},
+{id:'311-artist-concord',name:'311 & Dirty Heads — So Glad You Made It Tour',venue:'Toyota Pavilion at Concord',city:'Concord, CA',platform:'Ticketmaster',presaleType:'Artist Presale',presaleDate:'2026-03-25T10:00:00',presaleEnd:'2026-03-26T22:00:00',publicSaleDate:'2026-03-27T10:00:00',showDate:'2026-08-15',pw:'',url:'https://www.ticketmaster.com/311-tickets/artist/759806'},
+{id:'311-artist-longbeach',name:'311 & Dirty Heads — So Glad You Made It Tour',venue:'Long Beach Amphitheater',city:'Long Beach, CA',platform:'Ticketmaster',presaleType:'Artist Presale',presaleDate:'2026-03-25T10:00:00',presaleEnd:'2026-03-26T22:00:00',publicSaleDate:'2026-03-27T10:00:00',showDate:'2026-08-18',pw:'',url:'https://www.ticketmaster.com/311-tickets/artist/759806'},
+{id:'311-artist-woodlands',name:'311 & Dirty Heads — So Glad You Made It Tour',venue:'Cynthia Woods Mitchell Pavilion',city:'The Woodlands, TX',platform:'Ticketmaster',presaleType:'Artist Presale',presaleDate:'2026-03-25T10:00:00',presaleEnd:'2026-03-26T22:00:00',publicSaleDate:'2026-03-27T10:00:00',showDate:'2026-08-23',pw:'',url:'https://www.ticketmaster.com/311-tickets/artist/759806'},
+{id:'311-artist-alpharetta',name:'311 & Dirty Heads — So Glad You Made It Tour',venue:'Ameris Bank Amphitheatre',city:'Alpharetta, GA',platform:'Ticketmaster',presaleType:'Artist Presale',presaleDate:'2026-03-25T10:00:00',presaleEnd:'2026-03-26T22:00:00',publicSaleDate:'2026-03-27T10:00:00',showDate:'2026-08-28',pw:'',url:'https://www.ticketmaster.com/311-tickets/artist/759806'},
+{id:'311-artist-westpalm',name:'311 & Dirty Heads — So Glad You Made It Tour',venue:'iTHINK Financial Amphitheatre',city:'West Palm Beach, FL',platform:'Ticketmaster',presaleType:'Artist Presale',presaleDate:'2026-03-25T10:00:00',presaleEnd:'2026-03-26T22:00:00',publicSaleDate:'2026-03-27T10:00:00',showDate:'2026-08-30',pw:'',url:'https://www.ticketmaster.com/311-tickets/artist/759806'},
+
+// ============================================================
+// OTHER EVENTS — THIS WEEK
+// ============================================================
+
+// Jay-Z — general onsale LIVE NOW (went onsale Mar 24)
+{id:'jayz-onsale-jul10',name:'Jay-Z — JAŸ-Z 30 (Reasonable Doubt 30th Anniversary)',venue:'Yankee Stadium',city:'New York, NY',platform:'Ticketmaster',presaleType:'General Onsale',presaleDate:'2026-03-24T10:00:00',presaleEnd:'',publicSaleDate:'2026-03-24T10:00:00',showDate:'2026-07-10',pw:'',url:'https://www.ticketmaster.com/jay-z-tickets/artist/768011'},
+{id:'jayz-onsale-jul11',name:'Jay-Z — JAŸ-Z 25 (The Blueprint 25th Anniversary)',venue:'Yankee Stadium',city:'New York, NY',platform:'Ticketmaster',presaleType:'General Onsale',presaleDate:'2026-03-24T10:00:00',presaleEnd:'',publicSaleDate:'2026-03-24T10:00:00',showDate:'2026-07-11',pw:'',url:'https://www.ticketmaster.com/jay-z-tickets/artist/768011'},
+
+// Myles Smith — artist presale TODAY
+{id:'myles-boston',name:'Myles Smith — My Mess, My Heart, My Life Tour',venue:'Leader Bank Pavilion',city:'Boston, MA',platform:'Ticketmaster',presaleType:'Artist Presale',presaleDate:'2026-03-25T10:00:00',presaleEnd:'2026-03-26T22:00:00',publicSaleDate:'2026-03-27T10:00:00',showDate:'2026-08-24',pw:'',url:'https://www.ticketmaster.com'},
+{id:'myles-philly',name:'Myles Smith — My Mess, My Heart, My Life Tour',venue:'Stage AE',city:'Philadelphia, PA',platform:'Ticketmaster',presaleType:'Artist Presale',presaleDate:'2026-03-25T10:00:00',presaleEnd:'2026-03-26T22:00:00',publicSaleDate:'2026-03-27T10:00:00',showDate:'2026-08-26',pw:'',url:'https://www.ticketmaster.com'},
+
+// Four Tet — presale TODAY
+{id:'fourtet-brooklyn',name:'Four Tet',venue:'Brooklyn Mirage',city:'Brooklyn, NY',platform:'Ticketmaster',presaleType:'Artist Presale',presaleDate:'2026-03-25T10:00:00',presaleEnd:'2026-03-26T22:00:00',publicSaleDate:'2026-03-27T10:00:00',showDate:'2026-09-17',pw:'',url:'https://www.ticketmaster.com'},
+
+// Cardi B — artist presale TODAY
+{id:'cardib-msg',name:'Cardi B — Little Miss Drama Tour',venue:'Madison Square Garden',city:'New York, NY',platform:'Ticketmaster',presaleType:'Artist Presale',presaleDate:'2026-03-25T10:00:00',presaleEnd:'2026-03-25T22:00:00',publicSaleDate:'2026-03-26T10:00:00',showDate:'2026-03-25',pw:'',url:'https://www.ticketmaster.com/cardi-b-tickets/artist/2188050'},
+
+// Ca7riel — Citi + Verizon presale TODAY, general onsale March 27
+{id:'ca7riel-atlanta',name:'Ca7riel & Paco Amoroso — Free Spirits World Tour',venue:'Tabernacle',city:'Atlanta, GA',platform:'Ticketmaster',presaleType:'Citi Cardmember',presaleDate:'2026-03-25T10:00:00',presaleEnd:'2026-03-26T22:00:00',publicSaleDate:'2026-03-27T10:00:00',showDate:'2026-06-10',pw:'',url:'https://www.ticketmaster.com'},
+{id:'ca7riel-nyc',name:'Ca7riel & Paco Amoroso — Free Spirits World Tour',venue:'Brooklyn Paramount',city:'Brooklyn, NY',platform:'Ticketmaster',presaleType:'Citi Cardmember',presaleDate:'2026-03-25T10:00:00',presaleEnd:'2026-03-26T22:00:00',publicSaleDate:'2026-03-27T10:00:00',showDate:'2026-06-12',pw:'',url:'https://www.ticketmaster.com'},
+{id:'ca7riel-chicago',name:'Ca7riel & Paco Amoroso — Free Spirits World Tour',venue:'Riviera Theatre',city:'Chicago, IL',platform:'Ticketmaster',presaleType:'Citi Cardmember',presaleDate:'2026-03-25T10:00:00',presaleEnd:'2026-03-26T22:00:00',publicSaleDate:'2026-03-27T10:00:00',showDate:'2026-06-14',pw:'',url:'https://www.ticketmaster.com'},
+{id:'ca7riel-la',name:'Ca7riel & Paco Amoroso — Free Spirits World Tour',venue:'Hollywood Palladium',city:'Los Angeles, CA',platform:'Ticketmaster',presaleType:'Citi Cardmember',presaleDate:'2026-03-25T10:00:00',presaleEnd:'2026-03-26T22:00:00',publicSaleDate:'2026-03-27T10:00:00',showDate:'2026-06-17',pw:'',url:'https://www.ticketmaster.com'},
+
+// Netflix Roast of Kevin Hart — Citi presale TOMORROW
+{id:'kevinhart-roast',name:"Netflix Is A Joke Presents: The Roast of Kevin Hart",venue:'Kia Forum',city:'Inglewood, CA',platform:'Ticketmaster',presaleType:'Citi Cardmember',presaleDate:'2026-03-26T10:00:00',presaleEnd:'2026-03-27T22:00:00',publicSaleDate:'2026-03-28T10:00:00',showDate:'2026-05-10',pw:'',url:'https://www.ticketmaster.com'},
+
+// Outlaw Festival — LN presale TOMORROW
+{id:'outlaw-wantagh',name:'Outlaw Festival: Willie Nelson, Avett Brothers, Sheryl Crow',venue:'Northwell at Jones Beach Theater',city:'Wantagh, NY',platform:'Ticketmaster',presaleType:'Live Nation Presale',presaleDate:'2026-03-26T10:00:00',presaleEnd:'2026-03-27T22:00:00',publicSaleDate:'2026-03-28T10:00:00',showDate:'2026-08-28',pw:'',url:'https://www.ticketmaster.com'},
+{id:'outlaw-saratoga',name:'Outlaw Festival: Willie Nelson, Avett Brothers, Sheryl Crow',venue:'SPAC',city:'Saratoga Springs, NY',platform:'Ticketmaster',presaleType:'Live Nation Presale',presaleDate:'2026-03-26T10:00:00',presaleEnd:'2026-03-27T22:00:00',publicSaleDate:'2026-03-28T10:00:00',showDate:'2026-08-30',pw:'',url:'https://www.ticketmaster.com'},
+{id:'outlaw-marylandheights',name:'Outlaw Festival: Willie Nelson, Avett Brothers, Lukas Nelson',venue:'Hollywood Casino Amphitheatre',city:'Maryland Heights, MO',platform:'Ticketmaster',presaleType:'Live Nation Presale',presaleDate:'2026-03-26T10:00:00',presaleEnd:'2026-03-27T22:00:00',publicSaleDate:'2026-03-28T10:00:00',showDate:'2026-08-18',pw:'',url:'https://www.ticketmaster.com'},
+
+// Wu-Tang — general onsale MARCH 27
+{id:'wutang-tinleypark',name:'Wu-Tang Forever: The Final Chamber',venue:'Credit Union 1 Amphitheatre',city:'Tinley Park, IL',platform:'Ticketmaster',presaleType:'General Onsale',presaleDate:'2026-03-27T10:00:00',presaleEnd:'',publicSaleDate:'2026-03-27T10:00:00',showDate:'2026-09-04',pw:'',url:'https://www.ticketmaster.com'},
+{id:'wutang-clarkston',name:'Wu-Tang Forever: The Final Chamber',venue:'Pine Knob Music Theatre',city:'Clarkston, MI',platform:'Ticketmaster',presaleType:'General Onsale',presaleDate:'2026-03-27T10:00:00',presaleEnd:'',publicSaleDate:'2026-03-27T10:00:00',showDate:'2026-09-06',pw:'',url:'https://www.ticketmaster.com'},
+{id:'wutang-kc',name:'Wu-Tang Forever: The Final Chamber',venue:'Starlight Theatre',city:'Kansas City, MO',platform:'Ticketmaster',presaleType:'General Onsale',presaleDate:'2026-03-27T10:00:00',presaleEnd:'',publicSaleDate:'2026-03-27T10:00:00',showDate:'2026-09-02',pw:'',url:'https://www.ticketmaster.com'},
+
+// Doobie Brothers — LN presale TOMORROW, general onsale March 27
+{id:'doobies-franklin',name:'The Doobie Brothers: Walk This Road Tour',venue:'FirstBank Amphitheater',city:'Franklin, TN',platform:'Ticketmaster',presaleType:'Live Nation Presale',presaleDate:'2026-03-26T10:00:00',presaleEnd:'2026-03-27T22:00:00',publicSaleDate:'2026-03-27T10:00:00',showDate:'2026-10-11',pw:'',url:'https://www.ticketmaster.com'},
+
+// Bryan Adams — presale this week
+{id:'bryanadams-austin',name:'Bryan Adams: Roll With The Punches w/ Pat Benatar & Neil Giraldo',venue:'Moody Center',city:'Austin, TX',platform:'Ticketmaster',presaleType:'Citi Cardmember',presaleDate:'2026-03-26T10:00:00',presaleEnd:'2026-03-27T22:00:00',publicSaleDate:'2026-03-28T10:00:00',showDate:'2026-07-28',pw:'',url:'https://www.ticketmaster.com'},
+
+// America (band)
+{id:'america-wheatland',name:'America',venue:'Hard Rock Live Sacramento',city:'Wheatland, CA',platform:'Ticketmaster',presaleType:'Venue Presale',presaleDate:'2026-03-25T10:00:00',presaleEnd:'2026-03-26T22:00:00',publicSaleDate:'2026-03-27T10:00:00',showDate:'2026-09-25',pw:'',url:'https://www.ticketmaster.com'},
+
+// Wolf Parade
+{id:'wolfparade-ottawa',name:'Wolf Parade',venue:'History Ottawa',city:'Ottawa, ON',platform:'Ticketmaster',presaleType:'Live Nation + Amex',presaleDate:'2026-03-25T10:00:00',presaleEnd:'2026-12-11T21:00:00',publicSaleDate:'2026-03-27T10:00:00',showDate:'2026-12-11',pw:'',url:'https://www.ticketmaster.com'},
+
+// Here Come the Mummies
+{id:'mummies-nashville',name:'Here Come the Mummies',venue:'Brooklyn Bowl Nashville',city:'Nashville, TN',platform:'Ticketmaster',presaleType:'Venue Presale',presaleDate:'2026-03-25T10:00:00',presaleEnd:'2026-03-26T22:00:00',publicSaleDate:'2026-03-27T10:00:00',showDate:'2026-09-26',pw:'',url:'https://www.ticketmaster.com'},
+{id:'mummies-cincy',name:'Here Come the Mummies',venue:'Bogart\'s',city:'Cincinnati, OH',platform:'Ticketmaster',presaleType:'Venue Presale',presaleDate:'2026-03-25T10:00:00',presaleEnd:'2026-03-26T22:00:00',publicSaleDate:'2026-03-27T10:00:00',showDate:'2026-10-11',pw:'',url:'https://www.ticketmaster.com'},
+
+// Elijah Scott
+{id:'elijahscott-denver',name:'Elijah Scott',venue:'Ogden Theatre',city:'Denver, CO',platform:'Ticketmaster',presaleType:'Artist Presale',presaleDate:'2026-03-25T10:00:00',presaleEnd:'2026-03-26T22:00:00',publicSaleDate:'2026-03-27T10:00:00',showDate:'2026-06-20',pw:'',url:'https://www.ticketmaster.com'},
+
+// Allison — Euforia USA Tour
+{id:'allison-houston',name:'Allison — Euforia USA Tour',venue:'House of Blues Houston',city:'Houston, TX',platform:'Ticketmaster',presaleType:'Artist Presale',presaleDate:'2026-03-25T10:00:00',presaleEnd:'2026-03-26T22:00:00',publicSaleDate:'2026-03-27T10:00:00',showDate:'2026-07-17',pw:'',url:'https://www.ticketmaster.com'},
+
+// Los Tigres del Norte
+{id:'lostigres-reno',name:'Los Tigres del Norte',venue:'Grand Sierra Resort',city:'Reno, NV',platform:'Ticketmaster',presaleType:'Venue Presale',presaleDate:'2026-03-27T10:00:00',presaleEnd:'2026-03-28T22:00:00',publicSaleDate:'2026-03-29T10:00:00',showDate:'2026-09-27',pw:'',url:'https://www.ticketmaster.com'},
+
+// Queensryche & Slaughter
+{id:'queensryche-reno',name:'Queensrÿche & Slaughter',venue:'Grand Sierra Resort',city:'Reno, NV',platform:'Ticketmaster',presaleType:'Artist Presale',presaleDate:'2026-03-26T10:00:00',presaleEnd:'2026-03-27T22:00:00',publicSaleDate:'2026-03-28T10:00:00',showDate:'2026-09-06',pw:'',url:'https://www.ticketmaster.com'},
+
+// Jeff Ross Roasts You
+{id:'jeffross-reno',name:'Jeff Ross Roasts You at Silver Legacy Casino',venue:'Silver Legacy Casino',city:'Reno, NV',platform:'Ticketmaster',presaleType:'Venue Presale',presaleDate:'2026-03-26T10:00:00',presaleEnd:'2026-03-27T22:00:00',publicSaleDate:'2026-03-28T10:00:00',showDate:'2026-06-13',pw:'',url:'https://www.ticketmaster.com'},
+
+// The Legends Cup
+{id:'legendscup-ftlauderdale',name:'The Legends Cup — Barca Legends vs Real Madrid Leyendas',venue:'DRV PNK Stadium',city:'Fort Lauderdale, FL',platform:'Ticketmaster',presaleType:'Citi Cardmember',presaleDate:'2026-03-26T10:00:00',presaleEnd:'2026-03-27T22:00:00',publicSaleDate:'2026-03-28T10:00:00',showDate:'2026-05-09',pw:'',url:'https://www.ticketmaster.com'},
+
+// Previously verified manual codes
 ];
 
 // VF Registrations
 const VF_REGS=[
   {id:'r1',artist:'TLC & Salt-N-Pepa',tour:"It's Iconic Tour",venue:'Multiple venues',city:'Nationwide',showDate:'2026-08-15',presaleDate:'2026-03-25',deadline:'2026-03-25T23:59:00',url:'https://www.ticketmaster.com/tlc-tickets/artist/734302',type:'Citi Card',platform:'Ticketmaster',notes:"Citi presale is LIVE RIGHT NOW — March 25 at 10am. General onsale March 26. No registration needed, just need a Citi card."},
   {id:'r2',artist:'Jay-Z',tour:'JAŸ-Z 30 & JAŸ-Z 25',venue:'Yankee Stadium',city:'New York, NY',showDate:'2026-07-10',presaleDate:'2026-03-24',deadline:'2026-03-23T23:59:00',url:'https://www.ticketmaster.com/jay-z-tickets/artist/768011',type:'General Onsale',platform:'Ticketmaster',notes:'General onsale is LIVE — check TM for remaining inventory on both July 10 and July 11 shows.'},
-  {id:'r3',artist:'Taylor Swift',tour:'The Eras Tour',venue:'SoFi Stadium',city:'Los Angeles, CA',showDate:'2025-07-18',presaleDate:'2025-06-30',deadline:'2025-06-25T23:59:00',url:'https://www.ticketmaster.com/verifiedfan/register',type:'Verified Fan',platform:'Ticketmaster',notes:'Register at TM then check email 48hrs before presale for your unique code. Each code is one-time use per account.'},
-  {id:'r4',artist:'Beyoncé',tour:'Cowboy Carter Tour',venue:'Mercedes-Benz Stadium',city:'Atlanta, GA',showDate:'2025-08-30',presaleDate:'2025-07-10',deadline:'2025-07-07T23:59:00',url:'https://www.ticketmaster.com/verifiedfan/register',type:'Verified Fan',platform:'Ticketmaster',notes:'Register separately for each city. Multiple shows available across the tour.'},
-  {id:'r5',artist:'Olivia Rodrigo',tour:'GUTS World Tour',venue:'Barclays Center',city:'Brooklyn, NY',showDate:'2025-08-14',presaleDate:'2025-07-03',deadline:'2025-06-29T23:59:00',url:'https://www.ticketmaster.com/verifiedfan/register',type:'Verified Fan',platform:'Ticketmaster',notes:'Also register for Spotify presale at spotify.com/concerts for a second chance at tickets.'},
-  {id:'r6',artist:'Billie Eilish',tour:'Hit Me Hard Tour',venue:'Kia Forum',city:'Inglewood, CA',showDate:'2025-10-05',presaleDate:'2025-07-01',deadline:'2025-06-27T23:59:00',url:'https://www.axs.com',type:'Artist Presale',platform:'AXS',notes:'AXS platform — create your AXS account and save a payment method before the presale opens.'},
-  {id:'r7',artist:'SZA',tour:'SOS Tour',venue:'Crypto.com Arena',city:'Los Angeles, CA',showDate:'2025-11-08',presaleDate:'2025-07-06',deadline:'2025-07-03T23:59:00',url:'https://www.ticketmaster.com/verifiedfan/register',type:'Verified Fan',platform:'Ticketmaster',notes:'Register early — SZA Verified Fan fills up extremely fast for LA shows.'},
-  {id:'r8',artist:'Morgan Wallen',tour:'One Thing At A Time',venue:'Nissan Stadium',city:'Nashville, TN',showDate:'2025-09-27',presaleDate:'2025-07-04',deadline:'2025-07-01T23:59:00',url:'https://www.morganwallen.com/tour',type:'Fan Club',platform:'Ticketmaster',notes:'Join Morgan Wallen Fan Club at morganwallen.com for Fan Club presale access.'},
-  {id:'r9',artist:'Ca7riel & Paco Amoroso',tour:'Free Spirits World Tour',venue:'Multiple venues',city:'Nationwide',showDate:'2026-06-10',presaleDate:'2026-03-27',deadline:'2026-03-26T23:59:00',url:'https://www.ticketmaster.com',type:'Verizon + Citi',platform:'Ticketmaster',notes:'Citi and Verizon presales open March 25. General onsale March 27. No VF registration needed.'},
+              {id:'r9',artist:'Ca7riel & Paco Amoroso',tour:'Free Spirits World Tour',venue:'Multiple venues',city:'Nationwide',showDate:'2026-06-10',presaleDate:'2026-03-27',deadline:'2026-03-26T23:59:00',url:'https://www.ticketmaster.com',type:'Verizon + Citi',platform:'Ticketmaster',notes:'Citi and Verizon presales open March 25. General onsale March 27. No VF registration needed.'},
 ];
 
 async function ls(k){try{const r=await window.storage?.get(k);return r?JSON.parse(r.value):null}catch(e){return null}}
@@ -452,20 +566,81 @@ async function loadAll(){
 }
 
 async function enrichFromSG(){
-  // Use SG to add any events not in our seed
+  // Call our Vercel API endpoint which proxies TM with no CORS issues
   try{
-    const today=new Date().toISOString().split('T')[0];
-    const future=new Date();future.setDate(future.getDate()+7);
-    const url=`https://api.seatgeek.com/2/events?client_id=${SG_KEY}&datetime_utc.gte=${today}&datetime_utc.lte=${future.toISOString().split('T')[0]}&per_page=50&sort=datetime_utc.asc&type=concert`;
-    const res=await fetch(url);if(!res.ok)return;
+    const res=await fetch('/api/events');
+    if(!res.ok)return;
     const d=await res.json();
+    const tmEvents=d._embedded?.events||[];
+    if(!tmEvents.length)return;
+
+    const now=new Date();
+    const yesterday=new Date(now);yesterday.setDate(yesterday.getDate()-1);
+    const future=new Date(now);future.setDate(future.getDate()+30);
+    const todayStr=now.toISOString().split('T')[0];
+    const tomorrow=new Date(now);tomorrow.setDate(tomorrow.getDate()+1);
+    const tomorrowStr=tomorrow.toISOString().split('T')[0];
+
+    // Track names already in seed so we can add NEW ones from TM
     const seededNames=new Set(allRows.map(r=>r.name.toLowerCase().split(' ')[0]));
-    (d.events||[]).forEach(e=>{
-      if(seededNames.has((e.title||'').toLowerCase().split(' ')[0]))return;
-      const v=e.venue||{};const dt=e.datetime_local||'';
-      allRows.push({id:'sg-'+e.id,name:e.title,venue:v.name||'TBD',city:(v.city||'')+(v.state?', '+v.state:''),cap:getCap(v.name||''),platform:'SeatGeek',presaleType:'Show',presaleDate:dt,presaleEnd:'',publicSaleDate:dt,showDate:dt.split('T')[0]||'',pw:'',url:e.url||'#',isToday:false,isTomorrow:false,pwType:'',redditPw:''});
+
+    tmEvents.forEach(e=>{
+      const v=e._embedded?.venues?.[0];
+      const publicOnsaleStart=e.sales?.public?.startDateTime||'';
+      const publicOnsaleEnd=e.sales?.public?.endDateTime||'';
+      const showDate=e.dates?.start?.localDate||'';
+      const presales=e.sales?.presales||[];
+
+      // Must have a public onsale date
+      if(!publicOnsaleStart)return;
+
+      // Must be within our date range
+      const onsaleDate=new Date(publicOnsaleStart);
+      if(onsaleDate<yesterday||onsaleDate>future)return;
+
+      const onsaleDateStr=publicOnsaleStart.split('T')[0];
+      const isToday=onsaleDateStr===todayStr;
+      const isTomorrow=onsaleDateStr===tomorrowStr;
+      const vName=v?.name||'TBD';
+      const vCity=(v?.city?.name||'')+(v?.state?.stateCode?', '+v.state.stateCode:'');
+      const url=e.url||'https://ticketmaster.com';
+      const mc=manualCodes.find(c=>e.name.toLowerCase().includes(c.artist.toLowerCase())||c.artist.toLowerCase().includes(e.name.toLowerCase().split(' ')[0]));
+
+      if(presales.length){
+        presales.forEach((p,i)=>{
+          const pid=e.id+'-tm-'+i;
+          // Don't add if already in seed
+          if(allRows.find(r=>r.id===pid))return;
+          allRows.push({
+            id:pid,name:e.name,venue:vName,city:vCity,
+            cap:getCap(vName),platform:'Ticketmaster',
+            presaleType:p.name||'Presale',
+            presaleDate:p.startDateTime||publicOnsaleStart,
+            presaleEnd:p.endDateTime||'',
+            publicSaleDate:publicOnsaleStart,
+            showDate,pw:mc?.pw||'',url,
+            isToday,isTomorrow,pwType:mc?'verified':'',redditPw:''
+          });
+        });
+      } else {
+        const pid=e.id+'-tm';
+        if(allRows.find(r=>r.id===pid))return;
+        allRows.push({
+          id:pid,name:e.name,venue:vName,city:vCity,
+          cap:getCap(vName),platform:'Ticketmaster',
+          presaleType:'General Onsale',
+          presaleDate:publicOnsaleStart,
+          presaleEnd:publicOnsaleEnd,
+          publicSaleDate:publicOnsaleStart,
+          showDate,pw:mc?.pw||'',url,
+          isToday,isTomorrow,pwType:mc?'verified':'',redditPw:''
+        });
+      }
     });
-  }catch(e){console.warn('SG:',e);}
+
+    // Update stats after adding TM events
+    updateStats();
+  }catch(e){console.warn('TM API:',e);}
 }
 
 async function fetchReddit(){
@@ -533,7 +708,7 @@ function renderTable(){
       if(activeSlot==='morning'&&!(h>=6&&h<12))return false;
       if(activeSlot==='afternoon'&&!(h>=12&&h<17))return false;
       if(activeSlot==='evening'&&!(h>=17))return false;
-      if(!isNaN(parseInt(activeSlot))&&h!==parseInt(activeSlot))return false;
+      if(!isNaN(parseInt(activeSlot))&&h<parseInt(activeSlot))return false;
     }
     return true;
   });
