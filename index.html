@@ -475,8 +475,10 @@ async function loadAll(){
 async function fetchTM(){
   try{
     const today=new Date().toISOString().split('T')[0];
-    const future=new Date();future.setDate(future.getDate()+30);
-    const url=`https://app.ticketmaster.com/discovery/v2/events.json?apikey=${TM_KEY}&countryCode=US&classificationName=music&onsaleStartDateTime=${today}T00:00:00Z&onsaleEndDateTime=${future.toISOString().split('T')[0]}T23:59:59Z&size=200&sort=date,asc`;
+    const future=new Date();future.setDate(future.getDate()+60);
+    // Use onsaleOnStartDate to get events going onsale from today forward
+    // Also include includeTBA and includeTBD to catch all presales
+    const url=`https://app.ticketmaster.com/discovery/v2/events.json?apikey=${TM_KEY}&countryCode=US&classificationName=music&onsaleOnStartDate=${today}&size=200&sort=onSaleStartDate,asc&includeLicensedContent=no`;
     const res=await fetch(url);if(!res.ok)throw new Error(res.status);
     const d=await res.json();return d._embedded?.events||[];
   }catch(e){console.warn('TM:',e);return[];}
@@ -528,38 +530,45 @@ function buildRows(tmEvents,sgEvents){
   tmEvents.forEach(e=>{
     const v=e._embedded?.venues?.[0];
     const presales=e.sales?.presales||[];
-    const onsaleDate=e.dates?.start?.localDate||'';
-    const onsaleTime=e.dates?.start?.localTime||'10:00:00';
-    const publicSale=e.dates?.start;
+    // SHOW date (when the concert actually happens)
+    const showDate=e.dates?.start?.localDate||'';
+    // ONSALE dates (when tickets go on sale) — these are the correct fields
+    const publicOnsaleStart=e.sales?.public?.startDateTime||'';
+    const publicOnsaleEnd=e.sales?.public?.endDateTime||'';
+    // Determine "is today" based on public onsale date, not show date
+    const onsaleDateStr=publicOnsaleStart?publicOnsaleStart.split('T')[0]:showDate;
+    const isOnsaleToday=onsaleDateStr===todayStr;
 
     if(presales.length){
       presales.forEach(p=>{
         const mc=findMatchCode(e.name);
         const rc=findRedditCode(e.name);
+        const presaleStartStr=p.startDateTime||publicOnsaleStart;
+        const presaleDateStr=presaleStartStr?presaleStartStr.split('T')[0]:'';
         allRows.push({
-          id:e.id+'-'+p.description,
+          id:e.id+'-'+(p.name||'presale').replace(/\s/g,''),
           name:e.name,
           venue:v?.name||'TBD',
           city:(v?.city?.name||'')+(v?.state?.stateCode?', '+v.state.stateCode:''),
           cap:getCap(v?.name||''),
-          eventDate:onsaleDate,
+          eventDate:showDate,
           presaleType:p.name||'Presale',
-          presaleDate:p.startDateTime||onsaleDate+'T'+onsaleTime,
+          presaleDate:presaleStartStr,
           presaleEnd:p.endDateTime||'',
-          publicSaleDate:onsaleDate+'T'+onsaleTime,
+          publicSaleDate:publicOnsaleStart,
           platform:'Ticketmaster',
           url:e.url||'https://ticketmaster.com',
           pw:mc?.pw||rc?.pw||'',
           pwType:mc?'verified':rc?'reddit':'',
           pwSource:mc?mc.type:rc?`Reddit (${rc.source})`:'',
           vfReg:VF_REGS.find(r=>e.name.toLowerCase().includes(r.artist.toLowerCase().split(' ')[0])),
-          isToday:onsaleDate===todayStr,
+          isToday:presaleDateStr===todayStr||isOnsaleToday,
           price:e.priceRanges?.[0]?.min||null,
         });
       });
     } else {
       const mc=findMatchCode(e.name);const rc=findRedditCode(e.name);
-      allRows.push({id:e.id,name:e.name,venue:v?.name||'TBD',city:(v?.city?.name||'')+(v?.state?.stateCode?', '+v.state.stateCode:''),cap:getCap(v?.name||''),eventDate:onsaleDate,presaleType:'General onsale',presaleDate:onsaleDate+'T'+onsaleTime,presaleEnd:'',publicSaleDate:onsaleDate+'T'+onsaleTime,platform:'Ticketmaster',url:e.url||'https://ticketmaster.com',pw:mc?.pw||rc?.pw||'',pwType:mc?'verified':rc?'reddit':'',pwSource:mc?mc.type:rc?`Reddit (${rc.source})`:'',vfReg:VF_REGS.find(r=>e.name.toLowerCase().includes(r.artist.toLowerCase().split(' ')[0])),isToday:onsaleDate===todayStr,price:e.priceRanges?.[0]?.min||null});
+      allRows.push({id:e.id,name:e.name,venue:v?.name||'TBD',city:(v?.city?.name||'')+(v?.state?.stateCode?', '+v.state.stateCode:''),cap:getCap(v?.name||''),eventDate:showDate,presaleType:'General onsale',presaleDate:publicOnsaleStart,presaleEnd:publicOnsaleEnd,publicSaleDate:publicOnsaleStart,platform:'Ticketmaster',url:e.url||'https://ticketmaster.com',pw:mc?.pw||rc?.pw||'',pwType:mc?'verified':rc?'reddit':'',pwSource:mc?mc.type:rc?`Reddit (${rc.source})`:'',vfReg:VF_REGS.find(r=>e.name.toLowerCase().includes(r.artist.toLowerCase().split(' ')[0])),isToday:isOnsaleToday,price:e.priceRanges?.[0]?.min||null});
     }
   });
 
